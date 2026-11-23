@@ -602,16 +602,19 @@ This formula suggests a recursive method of determining the number of $k$-elemen
 
 \begin{figure}[t]
   \centering
-  \begin{tikzpicture}[every node/.style={
-      alt={A triangular grid with numbers in circular nodes, where each number is connected to the two numbers below it, one slightly to the left and one slightly to the right. The top node contains the number 1, and each other node contains the sum of the numbers in the connected nodes above it.
-      },
+  \begin{tikzpicture}[
+    alt={%
+      A triangular grid with numbers in circular nodes, where each number is connected to the two numbers below it, one slightly to the left and one slightly to the right. The top node contains the number 1, and each other node contains the sum of the numbers in the connected nodes above it.
+    },
+    every node/.style={%
       draw=CornflowerBlue,
       thick,
       circle,
       minimum size=7mm,
       inner sep=1pt,
       align=center
-    }]
+    },
+    ]
 
     \foreach \n in {0,...,6}{
       \foreach \r in {0,...,\n}{
