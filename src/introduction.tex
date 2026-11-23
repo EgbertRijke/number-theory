@@ -12,70 +12,11 @@ and occasionally the rational numbers (fractions of integers). Its central theme
 
 The diversity of the kinds of questions described above has led to a wealth of mathematical techniques, methods of proof, and advanced concepts, and number theory remains a very active field of study to this day. The aim of these books is to introduce some of the most fundamental ideas upon which number theory is built. Some of these ideas you might already know or have heard about: prime numbers are the building blocks of numbers; mathematical induction is a proof technique to formally prove properties of all natural numbers; and the idea that some of the most frequently occurring numbers can be arranged geometrically such as in triangles, squares, pentagons, and so on. By asking the very simple question \emph{How can we know or determine properties that hold for all such numbers?}, we will start our journey through the mathematical world of proof, theory building, and learn to recognize abstract mathematical concepts and witness the emergence of mathematical structures and theories that naturally flow from our basic questions about the counting numbers.
 
-The theory of numbers is a marvelous achievement of the human mind, and so we set out on this journey with the intention to travel slowly and be amazed at every turn. We advance through the theory of numbers by asking questions. Starting with the question \emph{What is a number?} leads us to discover that the most fruitful mode of discourse about numbers begins by specifying the \emph{set of all numbers}. Doing so grants us the primary method of proof for numbers called \emph{mathematical induction}. Again, when we ask the question \emph{What is counting?} we discover that the answer entails mathematical methods of counting. By asking the question \emph{What are negative numbers?} we discover the concept of cyclicity, which will return over and over again as the theory develops. We will inspect number-theoretic phenomena from multiple perspectives. The idea of divisibility can be introduced on its own, or order-theoretically or algebraically. Euclid's algorithm is a method to compute greatest common divisors, but also to solve linear equations or to even to find representations of rational numbers as continued fractions. And it just might be so, that a 19\supth{} century clock-maker from Paris was able to recognize that these very methods allowed him to find best approximations to fractions that allowed him to assemble a mechanism that accurately displayed the positions of the planets. By continuing to ask questions, we will discover that the integer solutions to the equation $x^2+y^2=z^2$ correspond not only to the rational points on the unit circle, but also to the increasing triples of squares $a^2<b^2<c^2$ that are spaced evenly apart. Their geometric manifestation as rational points on the unit circle leads us to discover that there is a way of stepping from each rational point to a smaller rational point on the unit circle, and lo!, a tree emerges which spans them all! This tree is also the embodiment of a method of which Pierre de Fermat was so truly fond, the method of descent. Some of the most delightful theorems can be proven with descent, such as the impossibility of solving $x^4+y^4=z^4$ within the integers. And we will see that the increasing triples of squares $a^2<b^2<c^2$ spaced evenly apart are truly special indeed, for by the method of infinite descent there cannot be a fourth square such that all of $a^2<b^2<c^2<d^2$ increase by the same amount.
+The theory of numbers is a marvelous achievement of the human mind, and so we set out on this journey with the intention to travel slowly and be amazed at every turn. We advance through the theory of numbers by asking questions. Starting with the question \emph{What is a number?} leads us to discover that the most fruitful mode of discourse about numbers begins by specifying the \emph{set of natural numbers}. By moving the question away from what a number is in isolation to what the set of counting numbers is, we are granted the primary method of proof for numbers, \emph{mathematical induction}. Again, when we ask the question \emph{What is counting?} we discover that the answer entails mathematical methods of counting. By asking the question \emph{What are whole numbers, including negative numbers?} we discover the concept of cyclicity, which will return over and over again as the theory develops. And as before, we will be granted the principle of integer induction, by which to prove properties for all integers.
 
+We will inspect number-theoretic phenomena from multiple perspectives. The idea of divisibility can be introduced on its own, or be studied order-theoretically or algebraically. Euclid's algorithm is a method to compute greatest common divisors, but also to solve linear equations or to even to find representations of rational numbers as continued fractions. We will follow a 19\supth{} century clockmaker from Paris in asking the very questions by which he was able to recognize that the methods leading from Euclid's algorithm to continued fractions allowed him to find gear rations best approximationg planetary periods.
 
-% \section*{Overview of the Course}
-
-% An integer $a$ is said to \emph{divide} an integer $b$ if there exists an integer $x$ such that $ax=b$. In other words, the number $a$ divides $b$ if the equation
-% \begin{equation*}
-%   ax=b  
-% \end{equation*}
-% has a solution in the integers. In this case we say that $a$ is a \emph{divisor} of $b$, and we write $a \mid b$. This equation is the simplest example of a Diophantine equation. Diophantine equations are equations expressed using variables, integers, and arithmetic operations. The primary goal of solving a Diophantine equation is to find integers for each of the variables for which the equation is true. The study of Diophantine equations is a cornerstone of number theory.
-
-% For example, the equation
-% \begin{equation*}
-%   x^2 - 1 = 0
-% \end{equation*}
-% is a \emph{quadratic Diophantine equation} with two solutions: $x=\pm 1$. One of the most well-known quadratic Diophantine equations is the equation
-% \begin{equation*}
-%   x^2 + y^2 = z^2,
-% \end{equation*}
-% which is a Diophantine equation in \emph{three variables}. Its solutions are known as \emph{Pythagorean triples}. These triples, such as $(3,4,5)$ and $(5,12,13)$, corresponds to the side lengths of right-angled triangles and have been studied since antiquity. Perhaps the most famous Diophantine equation is Fermat's equation
-% \begin{equation*}
-%   x^n + y^n = z^n,
-% \end{equation*}
-% which has no solutions for nonzero integers $x$, $y$, and $z$ when $n\geq 3$.
-
-% In this course, however, we will not go as far as proving Fermat's last theorem. The first target of this course is the Fundamental Theorem of Arithmetic, which establishes the prime numbers as the building blocks of all natural numbers. A number $n$ is said to be prime if it has exactly one divisor $d \mid n$ such that $d\neq n$. If this is the case, then its unique divisor that is not equal to itself is the number $1$. The Fundamental Theorem of Arithmetic asserts that any nonzero natural number $n$ can be written as a product of primes
-% \begin{equation*}
-%   n=p_1p_2\cdots p_k,
-% \end{equation*}
-% and that this decomposition of $n$ as a product of primes is unique up to the ordering of the primes.
-
-% In order to study divisibility properties more deeply, Gauss introduced in his \textsc{Disquisitiones Arithmeticae} the congruence relations of modular arithmetic. Following Gauss, we say that a number $a$ is congruent to $b$ modulo $n$, that is,
-% \begin{equation*}
-%   a \equiv b \pmod{n}
-% \end{equation*}
-% if $n \mid b - a$. Gauss used this new formalism to study quadratic residues, the Chinese Remainder theorem, and a variety of other problems in number theory, a thread we will also pick up on in this course.
-
-% Some of the most important theorems in this context are Fermat's Little Theorem, Euler's Theorem, and Wilson's Theorem. Fermat's theorem asserts that given any prime number $p$ and any number $a$ that is not divisible by $p$ we have
-% \begin{equation*}
-%   a^{p-1}\equiv 1 \pmod{p}.
-% \end{equation*}
-% Fermat's theorem is an important ingredient in primality tests: If the congruence $a^{n-1}\equiv 1 \pmod{n}$ is false then the number $n$ cannot be prime. Testing this congruence for several values of $a$ is a simple way of discovering that $n$ is composite. This test is by itself, however, not conclusive because there are some numbers, the Carmichael numbers, that satisfy Fermat's congruence for all $a$ relatively prime to $n$.
-
-% Euler's theorem is a sharper version of Fermat's Little Theorem, but it involves a new function: \emph{Euler's totient function}. Euler's totient function $\phi$ counts the numbers less than $n$ that are relatively prime to $n$, which means that they share no common divisors with $n$ other than $1$. For example, if $p$ is a prime number then $\phi(p)=p-1$ since every number $0<n<p$ is relatively prime to $p$. Using the totient function, Euler's theorem asserts that the congruence relation
-% \begin{equation*}
-%   a^{\phi(n)}\equiv 1 \pmod{n}
-% \end{equation*}
-% holds for any natural number $n$ and any number $a$ relatively prime to $n$. Euler's theorem has applications in cryptography.
-
-% Wilson's Theorem states that a number $p$ is a prime number if and only if the congruence
-% \begin{equation*}
-%   (p-1)!\equiv -1 \pmod{p}
-% \end{equation*}
-% holds. Here, the exclamation mark is used for the \emph{factorial function}: The number $n!$ is the product $1\cdots n$ of all the numbers from $1$ through $n$. Wilson's Theorem therefore gives another criterion for primality testing.
-
-% Euler's totient function is an example of an arithmetic function. Other such functions include the function $\tau(n)$, which returns the number of divisors of a number $n$, the function $\sigma(n)$, which returns the sum of the divisors of a number $n$, and the \emph{M\"obius function} $\mu$. These and other functions have important relations between them, that we will investigate next. The M\"obius inversion formula, for instance, states that if $f$ and $g$ are two arithmetic functions, then we have
-% \begin{equation*}
-%   f(n)=\sum_{d\mid n} g(d)\qquad\text{if and only if}\qquad g(n)=\sum_{d\mid n}\mu(d)f\left(\frac{n}{d}\right).
-% \end{equation*}
-% This result allows us to "invert" summation relations involving divisors.
-
-% The M\"obius inversion is only one aspect of an algebraic structure that is present on the set of all arithmetic functions. Arithmetic functions can be multiplied by an operation known as \emph{Dirichlet convolution}, which gives the set of arithmetic functions the structure of a \emph{commutative ring}. Commutative rings are sets with operations of addition and multiplication satisfying the usual laws of arithmetic, and having such a structure on a set gives us a great opportunity to study them further. In our case, we get to study the primes more closely.
-
-% Experimentation is essential in number theory. By making lists of primes, lists of numbers that can be written as the sum of two squares or sums of three squares, lists of square-free numbers, and so on, you will start to gather data on numbers and perhaps start seeing patterns that might otherwise feel elusive. At the end of this section, we have produced two number grids with the numbers from $1$ to $1584$. The great masters all have endlessly created such lists to organize and discover patterns in various kinds of numbers. Feel free to print it as many times as you like, and color them according to your own rules, or whenever something in the course piques your interest. Some exercises throughout the course will ask you to color this number grid in a certain way.
+The Pythagorean triples, which are integer solutions to the equation $x^2+y^2=z^2$, correspond to rational points on the unit circle. This correspondence relates an algebraic concept to a geometric concept. This geometry can be used to discover that there is a way of stepping from each rational point on the unit circle to one with smaller denominators. Doing so, a tree emerges which spans all the Pythagorean triples! The method by which we obtain this tree is one of which Pierre de Fermat was truly fond, the method of infinite descent. Some of the most delightful theorems can be proven with infinite descent. One example is the impossibility of solving $x^4+y^4=z^4$ within the positive integers. Another is a theorem of Aubry, asserting that on any circle $x^2+y^2=n$ on which there is a rational point, there is an integer point.
 
 \section*{Literature}
 
