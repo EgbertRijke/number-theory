@@ -9,6 +9,11 @@
 
 \usepackage[ngerman,american]{babel}
 
+\babelprovide[import=grc]{ancientgreek}
+\NewDocumentCommand{\AncientGreek}{m}{%
+  \foreignlanguage{ancientgreek}{\greekfont #1}%
+}
+
 \usepackage[autostyle=true,strict=true]{csquotes}
 \MakeOuterQuote{"}
 
@@ -16,7 +21,7 @@
 
 \usepackage{realscripts}
 
-\usepackage{impnattypo}
+%\usepackage{impnattypo}
 
 \usepackage[balanced]{lua-widow-control}
 %\lwcsetup{draft}
