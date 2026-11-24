@@ -289,18 +289,16 @@ __volume_set:
 			touch "$$quick_stamp"; \
 			rm -f "$$full_stamp"; \
 		else \
+			force=; \
 			if needs_rebuild "$$job" full; then \
+				force=-gt; \
 				echo "==> Full build: $$job.pdf ($$stale_reason)"; \
-				NT_PDF_PROFILE="$(PROFILE)" \
-					NT_VOLUME_SUFFIX="$$suffix" \
-					$(LATEXMK) $(LATEXMKFLAGS) -gt \
-					-jobname="$$job" "$$tex"; \
-				external_aux_signature > "$$external"; \
-				build_context > "$$context"; \
-				touch "$$full_stamp" "$$quick_stamp"; \
-			else \
-				echo "==> Up to date: $$job.pdf"; \
 			fi; \
+			NT_PDF_PROFILE="$(PROFILE)" NT_VOLUME_SUFFIX="$$suffix" \
+			$(LATEXMK) $(LATEXMKFLAGS) $$force -jobname="$$job" "$$tex"; \
+			external_aux_signature > "$$external"; \
+			build_context > "$$context"; \
+			touch "$$full_stamp" "$$quick_stamp"; \
 		fi; \
 		cmp -s "$(BUILDDIR)/$$job.pdf" "$$job.pdf" || \
 			cp -f "$(BUILDDIR)/$$job.pdf" "$$job.pdf"; \
