@@ -108,7 +108,7 @@
   \caption[The sexagesimal notation in cuneiform script]{The sexagesimal system in cuneiform script was developed by the ancient Sumerians in Mesopotamia, around 3200 BCE, and continued to be used by the Babylonians. Note that there was no notation for the number $0$ in cuneiform script. Consequently, there was no visual distinction between the numbers $1$, $60$, and $3600$, and so on.}
 \end{figure}
 
-The \emph{decimal representation} of integers is well-embedded in our culture: Any integer can be uniquely represented as a sequence of digits from $0$ to $9$, where the leading digit is nonzero. When we write a number such as $231$, it represents the number two hundred and thirty-one, which consists of two lots of hundred, three lots of ten and one unit. Similar representations exists in binary (using only the digits $0$ and $1$), and in hexadecimal notation (using the digits $0$ to $9$ and the letters $\digits{A}$ to $\digits{F}$ representing digits of values $10$ through $15$). The binary representation of the number $231$ is $\binarynum{11100111}$, while the hexadecimal representation of this number is $\hexnum{E7}$. In each of these representations of the number $231$, the position of the digits relative to each other is significant for its value. Such ways of writing numbers are therefore called \define{positional}. Positional number systems have a long history, going back to the Sumerians in ancient Mesopotamia. The Sumerians were known for using a \emph{sexagesimal} system, which is in base $60$. They used cuneiform script, which was also the earliest form of writing.
+The \emph{decimal representation} of natural numbers is well-embedded in our culture: Any natural can be uniquely represented as a sequence of digits from $0$ to $9$, where the leading digit is nonzero. When we write a number such as $231$, it represents the number two hundred and thirty-one, which consists of two lots of hundred, three lots of ten and one unit. Similar representations exists in binary (using only the digits $0$ and $1$), and in hexadecimal notation (using the digits $0$ to $9$ and the letters $\digits{A}$ to $\digits{F}$ representing digits of values $10$ through $15$). The binary representation of the number $231$ is $\binarynum{11100111}$, while the hexadecimal representation of this number is $\hexnum{E7}$. In each of these representations of the number $231$, the position of the digits relative to each other is significant for its value. Such ways of writing numbers are therefore called \define{positional}. Their history goes to the Sumerians in ancient Mesopotamia, who used a sexagesimal system in cuneiform script, which is in base $60$.
 
 On the other side of the world, the Mayans developed roughly between 400 BCE and 150 CE a \emph{vigesimal} numerical system; that is, a system base $20$. Notably, there was no contact between the Mayans in Mesoamerica and civilizations in Africa, Asia, or Europe. They had thus developed their number system entirely independently, and conversely their number system did not influence the Indian and Arabic developments which would eventually make its way into the modern mathematical tradition. The Mayans were the first known civilization to have notation for the number $0$.
 
@@ -146,30 +146,6 @@ The induction principle of the natural numbers implies other important reasoning
   We claim that $m+1$ must be the least element of $A$. First of all, we know that $m+1\in A$ because $m\in B$. Second of all, if $x\in A$ then we know that $x$ is nonzero. This means that $x=x'+1$ for some natural number $x'$. In other words, we have $x'+1\in A$, which means that $x'\in B$. Since $m$ is the least element of $B$ it follows that $m\leq x'$. This implies that $m+1\leq x'+1$, so $m+1\leq x$ follows. This shows that any element of $A$ must be greater than or equal to $m+1$. In other words, $m+1$ is the least element of $A$.
 \end{proof}
 
-We also have some variations of the well-ordering principle that apply to subsets of the integers. For the following theorem, we say that a subset $A\subseteq \mathbb{Z}$ is \define{bounded from below} if there is an integer $b$ such that $b\leq x$ for every element $x\in A$. Similarly, we say that a subset $A\subseteq \mathbb{Z}$ is \define{bounded from above} if there is an integer $b$ such that $x\leq b$ for every element $x\in A$.
-
-\begin{theorem}\label{theorem:well-ordering-integers}
-  Let $A$ be a subset of the integers. We make the following two claims:
-  \begin{enumerate}
-  \item If $A$ is inhabited and bounded from below, then $A$ has a least element.
-  \item If $A$ is inhabited and bounded from above, then $A$ has a largest element.
-  \end{enumerate}
-\end{theorem}
-
-\begin{proof}
-  For the first claim, assume that $A$ is inhabited and suppose that $b\leq x$ for every element $x\in A$. Then we define the subset
-  \begin{equation*}
-    B := \{x\in \mathbb{Z}\mid x+b \in A\}.
-  \end{equation*}
-  The subset $B$ is inhabited and it is bounded from below by $0$. This means that $B$ is in fact a subset of the natural numbers, and so it has a least element by the well-ordering principle, \zcref{theorem:well-ordering-natural-numbers}. Observe that $x\in B$ if and only if $x+b\in A$, so if $x$ is the least element of $B$ then $x+b$ is the least element of $A$. This proves the first claim.
-
-  The second claim follows from the first, because if $A$ is inhabited and bounded from above, then the set
-  \begin{equation*}
-    B := \{x\in \mathbb{Z}\mid -x\in A\}
-  \end{equation*}
-  is inhabited and bounded from below. Since the set $B$ has a least element by the previous claim, it follows that the set $A$ has a largest element.
-\end{proof}
-
 \section{Euclidean Division}
 
 The Euclidean division operation with a divisor $d>0$ is the operation that returns for each integer $a$ the division with remainder of $a$ by $d$. More specifically, the Euclidean division operation of $a$ by an integer $d$ returns two integers, the \define{quotient} $q$ and the \define{remainder} $r$, such that $0\leq r <d$ and such that
@@ -194,35 +170,25 @@ The example where we take $X:=\mathbb{N}$ and $P(x):=x=0$ is simple, but it capt
   \exists!_{(n\in\mathbb{N})}n=0.
 \end{equation*}
 
-\begin{theorem}[The Euclidean Division Theorem]\label{theorem:euclidean-division}
-  Consider an integer $a$ and an integer $d>0$. Then there exists a unique pair of integers $(q,r)$ such that $0\leq r<d$ satisfying the identity
+\begin{theorem}[The Euclidean Division Theorem]\label{theorem:euclidean-division-natural-numbers}
+  Consider an natural number $n$ and a natural number $d>0$. Then there exists a unique pair of natural numbers $(q,r)$ with $r<d$, satisfying the identity
   \begin{equation*}
-    a= q\cdot d + r.
+    n = qd + r.
   \end{equation*}
 \end{theorem}
 
 \begin{proof}
   Consider the set
   \begin{equation*}
-    A:=\{x\in\mathbb{Z} \mid xd\leq a\}
+    R := \{x\in\mathbb{N} \mid \text{the equation $td+x=n$ has a solution in $t$}\}
   \end{equation*}
-  of integers $x$ whose product with $d$ is at most $a$. We will show that $A$ is bounded from above and that $A$ is inhabited. Together, this will imply by \zcref{theorem:well-ordering-integers} that $A$ has a largest element, which will be our quotient $q$.
+  This set is nonempty, since the equation $td+n=n$ has the solution $t=0$. By \zcrefnamed{theorem:well-ordering-natural-numbers} there is a least number in $R$, which we call $r$, and let $q$ satisfy $qd+r=n$. By the minimality of $r$, we find that $r\leq s$ for any natural number $s$ with a solution $td+s=n$, and this in turn implies that $t\leq q$. It follows that there is no natural number $x$ such that $(q+1)d+x=n$; that is, $n<(q+1)d$. We obtain therefore that $qd+r<qd+d$, from which it follows that $r<d$.
 
-  First, we show that the set $A$ has an upper bound. There are two cases to consider: either $a\geq 0$ or $a<0$. If $a\geq 0$, the integer $a$ is an upper bound because for any $x\in A$ we have $x \leq \max(0,xd)\leq a$. If $a<0$ then the integer $0$ is an upper bound because $xd\leq a<0$ implies that $x$ must be negative.
-
-  Next, we observe that the integer $-|a|$ is always in the set $A$, because $-|a|d \leq -|a|\leq a$. Therefore it follows that the set $A$ has a largest element, which we will call $q$.
-
-  By definition, $q$ satisfies $qd\leq a$ and $q$ is the largest such element. By maximality of $q$ it follows that $a < (q+1)d=qd + d$. Now we take $r:= a-qd$. Since $qd\leq a$ it follows that $0\leq r$, and since $a< qd+d$ it follows that $r<d$. This completes the existence of $q$ and $r$.
-
-  It remains to prove uniqueness. Suppose that $(q,r)$ and $(q',r')$ are two pairs of integers satisfying $0\leq r<d$, $0\leq r'<d$, and the equations
-  \begin{equation*}
-    a=qd+r,\qquad\text{and}\qquad{}a=q'd+r'.
-  \end{equation*}
-  It follows that
+  It remains to demonstrate the uniqueness of $r$ and $q$. Suppose that $r,r'<d$ are two natural numbers such that $qd+r=n$ and $q'd+r'=n$. Minimality of $r$ gives us that $r\leq r'$ and hence $q'\leq q$, so we obtain
   \begin{equation*}
     (q-q')d=r'-r.
   \end{equation*}
-  However, the integer $r'-r$ satisfies the strict inequalities $-d<r'-r<d$ and it is divisible by $d$. This implies that $r'-r=0$, so it follows that $r=r'$. Now it also follows that $(q-q')d=0$. Since $d$ was assumed to be positive, this implies that $q-q'=0$, from which it follows that $q=q'$. This completes the proof of uniqueness.
+  Note that $r'-r$ is a multiple of $d$ while at the same time $r'-r<d$, so we obtain that $r'-r=0$; that is, $r=r'$. Since $d>0$, the only solution to the equation $(q-q)d=0$ is $q-q'=0$; that is, $q=q'$.
 \end{proof}
 
 \section{The Representability Theorem}
@@ -300,43 +266,219 @@ Our earlier idea to prove the representability theorem can finally be made into 
   This representation of $n+1$ is unique, because for any representation of $n+1$, its $d_0$ must be equal to $r$, and the list $(d_1,\ldots,d_{l-1})$ must be a representation of $q$, which is unique, thus completing the proof.
 \end{proof}
 
-\section[Combinatorial Applications]{Some Combinatorial Applications of the Euclidean Division Theorem}
+\section{Counting Subsets}
 
-\zcrefnamed{theorem:euclidean-division} can be used to obtain some elementary combinatorial application. We will make use of the pigeonhole principle, which is commonly attributed to Gustav Lejeune Dirichlet, who used this principle brilliantly in his approximation theorem. The idea of the pigeonhole principle is that  if we place $n$ objects in $m$ boxes, and $m$ is strictly smaller than $n$, then there is a box containing more than one object. The pigeonhole principle underlies a remarkable array of existence results across number theory and combinatorics. Among classical number-theoretic applications, one finds the aforementioned approximation theorem of Dirichlet, the Erd\H{o}s--Ginzburg--Ziv zero-sum theorem, and the Chevalley--Warning theorem on solutions of systems of polynomial congruences. The pigeonhole principle is stated formally as follows:
+A \define{subset} $A$ of a set $X$ is a set consisting entirely of elements of $X$. Subsets may be empty, they may contain some elements of $X$, or they may also contain all elements of $X$. When $A$ is a subset of $X$, we write
+\begin{equation*}
+  A\subseteq X.
+\end{equation*}
+Subsets of $X$ can be formed using predicates over the elements of $X$. A \define{predicate} is a proposition about or condition on indeterminate elements. For example, the condition that $n$ is an even natural number is a predicate with the indeterminate natural number $n$. This predicate determines the subset of all even natural numbers
+\begin{equation*}
+  \{0,2,4,6,\ldots\}\subseteq\mathbb{N}.
+\end{equation*}
+Often, we write $P(x)$ for a predicate on the indeterminate element $x$. The subset determined by this predicate is the set of all the elements $x$ that satisfy the condition $P(x)$. Such subsets are conveniently defined by \define{set-builder notation}:
+\begin{equation*}
+  \{x\in X\mid P(x)\}\subseteq X.
+\end{equation*}
+For example, the subset of even natural numbers can be written in set-builder notation as follows:
+\begin{equation*}
+  \{n\in\mathbb{N}\mid \text{$n$ is even}\}\subseteq\mathbb{N}.
+\end{equation*}
+Here, the condition that $n$ is even could also be expressed through the logical formula
+\begin{equation*}
+  \exists_{(k\in\mathbb{N})}2k=n,
+\end{equation*}
+asserting that there exists a natural number $k$ such that the number $2k$ is equal to the number $n$. Nevertheless, we often find ourself preferring expressions in natural language that convey the intended meaning more easily.
 
-\begin{theorem}[The Pigeonhole Principle]
-  Consider two natural numbers $m<n$, and a function $f:X\to Y$ from a set $X$ with $n$ elements into a set $Y$ with $m$ elements. Then there exists an element $y$ such that $f(x)=y$ for more than one element $x$.
-\end{theorem}
+%To avoid any complications of constructive logic, we shall assume that all predicates are decidable, meaning that for every predicate $P(x)$ on the indeterminate element $x$ and for any element $a$, we can decide whether or not the property $P(a)$ holds. The typical predicates of concern in elementary number theory, until the real and complex numbers are considered, are indeed provably decidable.
 
-In the present chapter, we will be content with some very elementary applications of the pigeonhole principle in combination with \zcrefnamed{theorem:euclidean-division}.
+Subsets of a set $X$ are determined by a function $X\to \{0,1\}$. Indeed, given a subset $A$ of $X$, we define its \define{characteristic function} $\chi_A$ by
+\begin{equation*}
+  \chi_A(x):=
+  \begin{cases}
+    1 & \text{if $x\in A$}, \\
+    0 & \text{otherwise}.
+  \end{cases}
+\end{equation*}
+Conversely, any function $f:X\to \{0,1\}$ determines the subset
+\begin{equation*}
+  \{x\in X\mid f(x)=1\}.
+\end{equation*}
+Thus, we can go back and forth between (1) subsets of a set, (2) predicates on a set, and (3) functions from a set into $\{0,1\}$. All of these are equivalent descriptions of the concept of subset.
 
-\begin{theorem}\label{theorem:existence-difference-divisible}
-  Consider two positive integers $m<n$. In any set of $n$ integers, there is a pair of distinct integers such that their difference is divisible by $m$.
-\end{theorem}
+Since subsets of $X$ are equivalently described as functions from $X$ into the set $\{0,1\}$, it follows that the number of subsets of an $n$-element set $X$ is $2^n$. Indeed, for each element $x$ there are two options: Either it is in the subset or it isn't. Given that $X$ has $n$ elements, there are thus $2^n$ specifications of subsets of $X$.
 
-\begin{proof}
-  Consider a set $A$ of size $n$ of integers, and list, for every integer in $A$ its remainder after division by $m$. Since the remainder is a number between $0$ and $m-1$, it follows from the pigeonhole principle that there must be at least two distinct integers $x$ and $y$ with the same remainder. It follows that $x-y$ is divisible by $m$.
-\end{proof}
+Less trivial is the question: \emph{How many $k$-element subsets are there of an $n$-element set?} For example, there are six $2$-element subsets of the set $\{1,2,3,4\}$:
+\begin{equation*}
+  \{1,2\},~\{1,3\},~\{1,4\},~\{2,3\},~\{2,4\},~\text{and}~\{3,4\}.
+\end{equation*}
+Let us write
+\begin{equation*}
+  \mathcal{P}_k(X):=\{S\subseteq X\mid \cardinality{S}=k\}.
+\end{equation*}
+Assuming that both $n$ and $k$ are positive natural numbers, so that in particular $X$ contains at least one element $x_0$, we can approach this question by distinguishing two classes of $k$-element subsets of $X$: Those that contain $x_0$ and those that don't contain $x_0$. Note that a $k$-element subset of $X$ that contains $x_0$ is uniquely determined by a $(k-1)$-element subset of the set $X\setminus\{x_0\}$. Likewise, a $k$-element subset of $X$ that doesn't contain $x_0$ is uniquely determined by a $k$-element subset of $X\setminus\{x_0\}$. Thus we find that
+\begin{equation*}
+  \cardinality{\mathcal{P}_k(X)} = \cardinality{\mathcal{P}_k(X\setminus\{x_0\})}+\cardinality{\mathcal{P}_{k-1}(X\setminus\{x_0\})}.
+\end{equation*}
+This formula suggests a recursive method of determining the number of $k$-element subsets.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+    alt={%
+      A triangular grid with numbers in circular nodes, where each number is connected to the two numbers below it, one slightly to the left and one slightly to the right. The top node contains the number 1, and each other node contains the sum of the numbers in the connected nodes above it.
+    },
+    every node/.style={%
+      draw=CornflowerBlue,
+      thick,
+      circle,
+      minimum size=7mm,
+      inner sep=1pt,
+      align=center
+    },
+    ]
+
+    \foreach \n in {0,...,6}{
+      \foreach \r in {0,...,\n}{
+        \pgfmathtruncatemacro{\val}{int(factorial(\n)/(factorial(\r)*factorial(\n-\r)))}
+        \node (n\n\r) at (\r-\n/2,-\n) {$\val$};
+      }
+    }
+
+    \foreach \n in {0,...,5}{
+      \pgfmathtruncatemacro{\nn}{\n+1}
+      \foreach \r in {0,...,\n}{
+        \pgfmathtruncatemacro{\rp}{\r+1}
+        \draw[thick,CornflowerBlue] (n\n\r) -- (n\nn\r) (n\n\r) -- (n\nn\rp);
+      }
+    }
+
+    \foreach \r in {0,...,6}{
+      \draw[thick,dashed,CornflowerBlue,shorten >=4.5mm]   (n6\r) -- ++(-0.5cm,-1cm);
+      \draw[thick,dashed,CornflowerBlue,shorten >=4.5mm]   (n6\r) -- ++( 0.5cm,-1cm);
+    }
+  \end{tikzpicture}
+  \caption[Pascal's triangle]{Pascal's triangle. Counting from $0$ from the top, the $k$\supth{} entry in the $n$\supth{} row is the binomial coefficient $\binom{n}{k}$.}
+  \label{figure:pascals-triangle}
+\end{figure}
+
+\begin{definition}
+  The \define{binomial coefficients} \(\binom{n}{k}\) are defined recursively by
+  \begin{align*}
+    \binom{0}{0} & := 1 & \binom{0}{k+1} & := 0 \\
+    \binom{n+1}{0} & := 1 & \binom{n+1}{k+1} & := \binom{n}{k} + \binom{n}{k+1}.
+  \end{align*}
+\end{definition}
+
+The binomial coefficients can be arranged in \define{Pascal's triangle}, where each entry is the sum of the two directly above it. At the top of the triangle we find the binomial coefficient $\binom{0}{0}$. This is $0$\supth{} row of Pascal's triangle. In the $n$\supth{} row from the top, we find the binomial coefficients $\binom{n}{k}$ for $0\leq k\leq n$.
 
 \begin{theorem}
-  Consider two positive integers $m\leq n$. In any set of $n$ integers, there is a nonempty subset such that the sum of its elements is divisible by $m$.
+  Consider an $n$-element set $X$, and a natural number $k$. Then the number of $k$-element subsets of $X$ is the binomial coefficient $\binom{n}{k}$.
 \end{theorem}
 
 \begin{proof}
-  Consider the $n$ integers $a_1,\ldots,a_n$, and consider the sums
+  We will proof the theorem by induction on both variables. There are four cases to consider.
+
+  There is always exactly one $0$-element subset of any set, the empty subset. In particular, we find that the number of $0$-element subsets of a $0$-element set is $\binom{0}{0}$, and the number of $0$-element subsets of a $(n+1)$-element set is $\binom{n+1}{0}$.
+
+  If $X$ has no elements, then $X$ doesn't contain any subsets with a positive number of elements, so we conclude that the number of $(k+1)$-element subsets of $X$ is $\binom{0}{k+1}$.
+
+  Finally, we consider the case of $(k+1)$-element subsets of an $(n+1)$-element set $X$. Since $X$ has a positive number of elements, we may pick one and call it $x_0$. As we have already found in the discussion leading up to this theorem, the number of $(k+1)$-element subsets is given by the formula
   \begin{equation*}
-    0,~a_1,~a_1+a_2,~\ldots,~a_1+\cdots+a_n.
+    \cardinality{\mathcal{P}_{k+1}(X)}= \cardinality{\mathcal{P}_k(X\setminus\{x_0\})}+\cardinality{\mathcal{P}_{k+1}(X\setminus\{x_0\})}.
   \end{equation*}
-  By \zcref{theorem:existence-difference-divisible} it follows that at there are at least two of these sums that differ by a multiple of $m$. Notice that the difference of two such sums is of the form $a_k+\cdots+a_l$, so the theorem is proven.
+  By the inductive hypothesis, we have that $\cardinality{\mathcal{P}_k(X\setminus\{x_0\})}=\binom{n}{k}$ and $\cardinality{\mathcal{P}_{k+1}(X\setminus\{x_0\})}=\binom{n}{k+1}$, so that the number of $(k+1)$-element subsets of $X$ is
+  \begin{equation*}
+    \binom{n}{k} + \binom{n}{k+1} = \binom{n+1}{k+1}.\qedhere
+  \end{equation*}
 \end{proof}
 
+Next, we turn our attention to the closed form for the binomial coefficients
+\begin{equation*}
+  \binom{n}{k}=\frac{n!}{k!(n-k)!}.
+\end{equation*}
+Equivalent formulas and computational rules were studied in several mathematical traditions over many centuries. Indian mathematicians had studied problems of permutations and combinations since antiquity, and by the ninth century Mahāvīra had given general arithmetical rules for their calculation \cite{mahavira1912}. In the \textsc{Līlāvatī}, written around 1150 CE, the Indian mathematician Bhāskara II dedicated an entire chapter to combinatorics and provided rules for calculating combinations and permutations \cite{bhaskara1817}. In \textsc{Maaseh Hoshev}, completed in 1321 CE, the French mathematician Levi ben Gerson stated the closed form for both combinations and permutations \cite{gerson1909}. Furthermore, his proofs are among the earliest surviving clear uses of mathematical induction. The Italian mathematician Girolamo Cardano published the closed form in \cite{cardano1570}.
+
+We will prove the formula for the binomial coefficients via a counting argument, by showing that
+\begin{equation*}
+  \binom{n}{k}\cdot k!= n(n-1)\cdots (n-k+1)
+\end{equation*}
+Products of successive natural numbers such as the one on the right-hand side of this equation are called \emph{falling factorials}.
+
+\begin{definition}
+  Let $k$ and $n$ be natural numbers. The \define{$k$\supth{} falling factorial} of $n$ is the number
+  \begin{equation*}
+    n_{k}:=n(n-1)\cdots (n-k+1),
+  \end{equation*}
+  where we take $n_k=0$ for $k>n$.
+\end{definition}
+
+The $0$\supth{} falling factorial requires some explanation. It is the product of $0$ consecutive integers going down from $n$. The product of no numbers is an empty product, which is $1$ by definition. Thus, we have
+\begin{equation*}
+  n_0=1.
+\end{equation*}
+From here on, the falling factorials are less tricky: The first falling factorial of $n$ is $n_1=n$, the second falling factorial of $n$ is $n_2=n(n-1)$, the third falling factorial of $n$ is $n_3=n(n-1)(n-2)$, and so on.
+
 \begin{theorem}
-  Consider positive integers $m$ and $n$ such that $m<2^n-1$, and consider a set of integers $S$ of size $n$. Then there are two distinct nonempty subsets of $S$ such that the difference of the sums of their elements is divisible by $m$.
+  The number of injective functions $f:[k]\hookrightarrow[n]$ is $n_k$. 
+\end{theorem}
+
+\begin{theorem}[Formula for binomial coefficients.] For any two natural numbers $n$ and $k$ such that $k\leq n$, we have
+  \begin{equation*}
+    \binom{n}{k}=\frac{n!}{k!(n-k)!}.
+  \end{equation*}
 \end{theorem}
 
 \begin{proof}
-  There are $2^k$ subsets of $S$, of which $2^k-1$ are nonempty. By \zcref{theorem:existence-difference-divisible} it follows that there are two distinct nonempty subsets of $S$ such that the difference of their sums is divisible by $m$.
+  We will show that for each $k$-element subset $S\subseteq [n]$, there are exactly $k!$ injective functions $f:[k]\to[n]$ such that $\im(f)=S$. By this claim we obtain the identity
+  \begin{equation*}
+    n_k=\binom{n}{k}\cdot k!,
+  \end{equation*}
+  from which the theorem follows.  
 \end{proof}
+
+\section{The Binomial Theorem}
+
+If we expand the exponent $(x+y)^3$, we get
+\begin{align*}
+  (x+y)^3  & = (x+y)^2(x+y) \\
+           & = (x^2 + 2xy + y^2)(x+y) \\
+           & = x^3 + 2x^2y + xy^2 + x^2y + 2xy^2 + y^3 \\
+           & = x^3 + 3x^2y + 3xy^2 + y^3.
+\intertext{Going further, if we expand the exponent $(x+y)^4$, we get}
+  (x+y)^4 & = (x^3 + 3x^2y + 3xy^2 + y^3)(x + y) \\
+          & = x^4 + 3x^3y + 3x^2y^2 + xy^3 + x^3y + 3x^2y^2 + 3xy^3 + y^4 \\
+          & = x^4 + 4x^3y + 6x^2y^2 + 4xy^3 + y^4.
+\end{align*}
+
+Now we might recognize an emerging pattern in the coefficients of these polynomials: they are all binomial coefficients! The binomial theorem generalizes this observation to all exponents $n$.
+
+The binomial theorem has many proofs, including combinatorial proofs and algebraic proofs. All these proofs have their own merits. We will present here an algebraic proof, using induction, since it is the most easily applicable to settings other than the integers.
+
+\begin{theorem}[The Binomial Theorem]\label{theorem:binomial-theorem}
+  \emph{The binomial theorem.} In any number system, such as the natural numbers, the integers, the rational numbers, the reals, the complex numbers\footnote{More generally, the binomial theorem applies to any semiring, conditional on the assumption that $xy=yx$.}, we have
+  \begin{equation*}
+    (x+y)^n = \sum_{k=0}^n \binom{n}{k}x^ky^{n-k}.
+  \end{equation*}
+\end{theorem}
+
+\begin{proof}
+  We prove the statement by induction on $n$. In the base case, we find that both sides of the equation
+  \begin{equation*}
+    (x+y)^0=\sum_{k=0}^0 \binom{n}{k}x^ky^{0-k}
+  \end{equation*}
+  evaluate to $1$, so the equation is true. In the inductive step, we have that
+  \begin{align*}
+    (x+y)^{n+1} & =(x+y)\sum_{k=0}^n \binom{n}{k}x^ky^{n-k} \\
+                & = \sum_{k=0}^n \binom{n}{k}x^{k+1}y^{n-k} + \sum_{k=0}^n\binom{n}{k}x^ky^{n-k+1} \\
+                & = x^{n+1} + \sum_{k=0}^{n-1} \binom{n}{k}x^{k+1}y^{n-k} + \sum_{k=1}^n\binom{n}{k}x^ky^{n-k+1} + y^{n+1} \\
+                & = x^{n+1} + \sum_{k=1}^{n} \binom{n}{k-1}x^{k}y^{n-k+1} + \sum_{k=1}^n\binom{n}{k}x^ky^{n-k+1} + y^{n+1} \\
+                & = x^{n+1} + \sum_{k=1}^n \left(\binom{n}{k-1}+\binom{n}{k}\right)x^ky^{n-k+1}+y^{n+1} \\
+    & = \sum_{k=0}^{n+1} \binom{n+1}{k}x^ky^{(n+1)-k}.\qedhere
+  \end{align*}
+\end{proof}
+
+The binomial theorem has a long history. The earliest known references to aspects of the binomial theorem are found in the Chinese mathematical text \textsc{Jiuzhang Suanshu} (Nine Chapters on the Mathematical Art), from approximately the 2\supnd{} century BCE. Around the 11\supth{} century CE, the Chinese mathematician Jia Xian described a method for calculating binomial coefficients, which corresponds to what we now refer to as Pascal’s triangle. This method was popularized by Yang Hui in the 13\supth{} century CE, and thus Pascal’s triangle is sometimes called the \define{Yang Hui triangle} in China. Isaac Newton was the first to generalize the binomial theorem to non-integer number systems, in 1687 in his \textsc{Principia Mathematica}.
 
 \exercises
 
@@ -386,7 +528,6 @@ In the present chapter, we will be content with some very elementary application
   \item The Zeckendorf representation theorem can be used in the design of any document to get meaningful relative font sizes: If $d_{l-1}\cdots d_0$ is the Zeckendorf representation of a font size $n$, then adding an extra zero at the end gives the Zeckendorf representation $d_{l-1}\cdots d_00$ of a good next font size. If you are working with font size $12$, what is the next sensible font size?
   \item Zeckendorf representations can also be used to convert miles to kilometers with a fair degree of accuracy. Again, given a number $n$ of miles, with Zeckendorf representation $d_{l-1}\cdots d_0$, add a $0$ at the end to get the Zeckendorf representation $d_{l-1}\cdots d_00$ of the number of kilometers. How fast is $65$ mph in kph according to this conversion?
   \end{enumerate}
-  \exercise (Erd\H{o}s--Szekeres) Show that any sequence $a_1,\ldots,a_{mn+1}$ of real numbers contains either an increasing subsequence of length $m+1$ or a decreasing subsequence of length $n+1$.
 \end{challenge}
 
 %%% Local Variables:

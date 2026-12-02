@@ -1,6 +1,4 @@
-\usepackage{totcount}
-
-\newtotcounter{exercisecounter}
+\newcounter{exercisecounter}
 \AtEndDocument{%
   \typeout{Total number of exercises: \number\value{exercisecounter}}%
 }

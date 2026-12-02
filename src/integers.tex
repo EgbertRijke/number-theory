@@ -699,6 +699,63 @@ Next, we define multiplication of integers.
   \end{equation*}
 \end{proof}
 
+\section{Variations of the Well-Ordering Principle for the Integers}
+
+We also have some variations of the well-ordering principle that apply to subsets of the integers. For the following theorem, we say that a subset $A\subseteq \mathbb{Z}$ is \define{bounded from below} if there is an integer $b$ such that $b\leq x$ for every element $x\in A$. Similarly, we say that a subset $A\subseteq \mathbb{Z}$ is \define{bounded from above} if there is an integer $b$ such that $x\leq b$ for every element $x\in A$.
+
+\begin{theorem}\label{theorem:well-ordering-integers}
+  Let $A$ be a subset of the integers. We make the following two claims:
+  \begin{enumerate}
+  \item If $A$ is inhabited and bounded from below, then $A$ has a least element.
+  \item If $A$ is inhabited and bounded from above, then $A$ has a largest element.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  For the first claim, assume that $A$ is inhabited and suppose that $b\leq x$ for every element $x\in A$. Then we define the subset
+  \begin{equation*}
+    B := \{x\in \mathbb{Z}\mid x+b \in A\}.
+  \end{equation*}
+  The subset $B$ is inhabited and it is bounded from below by $0$. This means that $B$ is in fact a subset of the natural numbers, and so it has a least element by the well-ordering principle, \zcref{theorem:well-ordering-natural-numbers}. Observe that $x\in B$ if and only if $x+b\in A$, so if $x$ is the least element of $B$ then $x+b$ is the least element of $A$. This proves the first claim.
+
+  The second claim follows from the first, because if $A$ is inhabited and bounded from above, then the set
+  \begin{equation*}
+    B := \{x\in \mathbb{Z}\mid -x\in A\}
+  \end{equation*}
+  is inhabited and bounded from below. Since the set $B$ has a least element by the previous claim, it follows that the set $A$ has a largest element.
+\end{proof}
+
+\begin{theorem}[The Euclidean Division Theorem]\label{theorem:euclidean-division}
+  Consider an integer $a$ and an integer $d>0$. Then there exists a unique pair of integers $(q,r)$ such that $0\leq r<d$ satisfying the identity
+  \begin{equation*}
+    a= q\cdot d + r.
+  \end{equation*}
+\end{theorem}
+
+\begin{proof}
+  Consider the set
+  \begin{equation*}
+    A:=\{x\in\mathbb{Z} \mid xd\leq a\}
+  \end{equation*}
+  of integers $x$ whose product with $d$ is at most $a$. We will show that $A$ is bounded from above and that $A$ is inhabited. Together, this will imply by \zcref{theorem:well-ordering-integers} that $A$ has a largest element, which will be our quotient $q$.
+
+  First, we show that the set $A$ has an upper bound. There are two cases to consider: either $a\geq 0$ or $a<0$. If $a\geq 0$, the integer $a$ is an upper bound because for any $x\in A$ we have $x \leq \max(0,xd)\leq a$. If $a<0$ then the integer $0$ is an upper bound because $xd\leq a<0$ implies that $x$ must be negative.
+
+  Next, we observe that the integer $-|a|$ is always in the set $A$, because $-|a|d \leq -|a|\leq a$. Therefore it follows that the set $A$ has a largest element, which we will call $q$.
+
+  By definition, $q$ satisfies $qd\leq a$ and $q$ is the largest such element. By maximality of $q$ it follows that $a < (q+1)d=qd + d$. Now we take $r:= a-qd$. Since $qd\leq a$ it follows that $0\leq r$, and since $a< qd+d$ it follows that $r<d$. This completes the existence of $q$ and $r$.
+
+  It remains to prove uniqueness. Suppose that $(q,r)$ and $(q',r')$ are two pairs of integers satisfying $0\leq r<d$, $0\leq r'<d$, and the equations
+  \begin{equation*}
+    a=qd+r,\qquad\text{and}\qquad{}a=q'd+r'.
+  \end{equation*}
+  It follows that
+  \begin{equation*}
+    (q-q')d=r'-r.
+  \end{equation*}
+  However, the integer $r'-r$ satisfies the strict inequalities $-d<r'-r<d$ and it is divisible by $d$. This implies that $r'-r=0$, so it follows that $r=r'$. Now it also follows that $(q-q')d=0$. Since $d$ was assumed to be positive, this implies that $q-q'=0$, from which it follows that $q=q'$. This completes the proof of uniqueness.
+\end{proof}
+
 \exercises
 
 \begin{routine}
