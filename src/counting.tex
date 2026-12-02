@@ -1118,100 +1118,9 @@ In the present chapter, we will be content with some very elementary application
 
 \exercises
 
-\begin{starter}
-  \exercise In the empty copy of Pascal's triangle at the end of this chapter, shade all the positions of the odd binomial coefficients. It is not necessary to compute them all.
-  \exercise Prove that $2^n<n!$ for all $n\geq 4$.
-  \exercise Prove that
-  \begin{equation*}
-    \sum_{k=0}^n \binom{n}{k} = 2^n
-  \end{equation*}
-  in three different ways: using the binomial theorem, by a direct proof by induction, and by a combinatorial proof.
-  \exercise Consider an $n$-element set $X$. We call a bijection $f:X\cong X$ \define{transitive} if $X$ is inhabited and for every two elements $x,y\in X$, there exists a natural number $k$ such that $f^k(x)=y$. How many transitive bijections are there on $X$?
-  \exercise Find the first $20$ positive integers that are not divisible by any Fibonacci number other than $1$. % This is https://oeis.org/A147956 
-  % \exercise Define the \emph{inclusion-exclusion sequence} $a_n$ by $a_0:=0$, $a_1:=1$, and let $a_{n+1}$ be the largest positive integer so that the number of positive integers $1\leq x < a_{n+1}$ not divisible by any $a_i$ for $2\leq i\leq n$ is $a_n$. Determine the values for $a_n$ for $1\leq n\leq 10$.
-\end{starter}
-
 \begin{routine}
-  \exercise \label{exercise:estimates-central-binomial-coefficients}Show that the strict inequalities
-  \begin{equation*}
-    \frac{4^n}{2n+1} < \binom{2n}{n} < 4^n
-  \end{equation*}
-  hold for all $n\geq 1$.
-  \exercise For $n\geq 1$, prove that
-  \begin{equation*}
-    \sum_{k=0}^n\binom{n}{k}(-1)^k = 0.
-  \end{equation*}
-  Conclude that
-  \begin{equation*}
-    \sum_{k=0}^{\lfloor n/2\rfloor}\binom{n}{2k} =\sum_{k=0}^{\lfloor (n-1)/2\rfloor}\binom{n}{2k+1}.
-  \end{equation*}
-  In this formula, the floor $\lfloor x\rfloor$ of a number $x$ is the largest integer below or equal to $x$.
-  \exercise \label{exercise:hockey-stick-identity}\emph{The hockey-stick identity.} Show that
-  \begin{equation*}
-    \sum_{i=k}^m\binom{i}{k}=\binom{m+1}{k+1}.
-  \end{equation*}
-  \exercise \emph{The Chu--Vandermonde identity.}
-  The \define{Chu--Vandermonde identity} asserts that
-  \begin{equation*}
-    \binom{m+n}{k} = \sum_{i=0}^k \binom{m}{i}\binom{n}{k-i}.
-  \end{equation*}
-  \begin{subexenum}
-  \item Use the binomial theorem at the polynomial $(x+1)^m(x+1)^n$ to prove the Chu--Vandermonde identity.
-  \item Use the suggestion of \zcref{figure:chu-vandermonde} to give a lattice-walk interpretation of the Chu--Vandermonde identity.
-  \end{subexenum}
-  \begin{figure}[t]
-    \centering
-    \begin{tikzpicture}[scale=.8,line join=round,line cap=round]
-      
-      \draw[->] (-0.3,0) -- (12.5,0) node[right] {$x$};
-      \draw[->] (0,-0.3) -- (0,4.5) node[above] {$y$};
-      \draw[dashed,thick,BrickRed!50!White] (9.5,-0.5) -- (4.5,4.5);
-      
-      \foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12} {
-        \foreach \y in {0,1,2,3,4} {
-          \draw[thick,CornflowerBlue,fill=white] (\x,\y) circle (2pt);
-        }
-      }
-      
-      \coordinate (A0) at (0,0);
-      \coordinate (A1) at (1,0);
-      \coordinate (A2) at (1,1);
-      \coordinate (A3) at (2,1);
-      \coordinate (A4) at (3,1);
-      \coordinate (A5) at (4,1);
-      \coordinate (A6) at (5,1);
-      \coordinate (A7) at (5,2);
-      \coordinate (A8) at (5,3);
-      \coordinate (A9) at (6,3);
-      \coordinate (A10) at (7,3);
-      \coordinate (A11) at (8,3);
-      \coordinate (A12) at (8,4);
-      \coordinate (A13) at (9,4);
-      \coordinate (A14) at (10,4);
-      \coordinate (A15) at (11,4);
-      \coordinate (A16) at (12,4);
-      
-      \draw[very thick, YellowOrange]
-      (A0) \foreach \i in {1,...,16} { -- (A\i) };
-
-      \foreach \i in {0,...,16} {
-        \draw[thick, CornflowerBlue, fill=CornflowerBlue] (A\i) circle (2pt);
-      }
-
-      \foreach \x/\y in {9/0, 8/1, 7/2, 6/3, 5/4} {
-        \draw[thick,BrickRed,fill=white] (\x,\y) circle (2pt);
-      }
-
-      \draw[thick,BrickRed,fill=BrickRed] (6,3) circle (2pt);
-    \end{tikzpicture}
-    \caption[The Chu--Vandermonde identity]{Every lattice walk from $(0,0)$ to $(12,4)$ must pass through exactly one of the lattice points on the line $x+y=9$.}
-    \label{figure:chu-vandermonde}
-  \end{figure}
-  \exercise Show that
-  \begin{equation*}
-    \sum_{k=0}^n \binom{n}{k}^2 = \binom{2n}{n}.
-  \end{equation*}
-  The binomial coefficient $\binom{2n}{n}$ is also called the \define{central binomial coefficient}.
+  \exercise Prove that among any choice of $n+1$ numbers from the set $\{1,\ldots, 2n\}$, there will be two distinct numbers that sum to $2n+1$.
+  \exercise Consider an $n$-element set $X$. We call a bijection $f:X\cong X$ \define{transitive} if $X$ is inhabited and for every two elements $x,y\in X$, there exists a natural number $k$ such that $f^k(x)=y$. How many transitive bijections are there on $X$?
   \exercise Define a bijection between ordered triples $(a,b,c)$ of positive integers such that $a+b+c=n$ and the set of $2$-element subsets of $\{1,\ldots,n-1\}$, and use this to determine the number of such ordered triples.
   \exercise Consider an arbitrary subset $A$ of the natural numbers, and let the sets $\mathcal{P}_{\mathrm{even}}(A)$ and $\mathcal{P}_{\mathrm{odd}}(A)$ be defined as follows:
   \begin{align*}
@@ -1222,15 +1131,6 @@ In the present chapter, we will be content with some very elementary application
 \end{routine}
 
 \begin{challenge}
-  \exercise Show that
-  \begin{equation*}
-    \sum_{k=0}^n\prod_{i=0}^m (k+i) = (m+1)!\binom{n+m+1}{m+2}.
-  \end{equation*}
-  \exercise
-  \begin{subexenum}
-  \item Show that in the $n$\supth{} row of Pascal's triangle all the entries are odd precisely when $n=2^k-1$ for some $k$.
-  \item Show that in each row of Pascal's triangle, the number of odd entries is always a power of $2$.
-  \end{subexenum}
   \exercise A \define{derangement} is a bijection $f:A\to A$ such that $f(x)\neq x$ for every $x\in A$. We define the \define{derangement number} $!n$ to be the number of derangements on an $n$-element set.
   \begin{subexenum}
   \item Compute $!n$ for $0\leq n\leq 6$.

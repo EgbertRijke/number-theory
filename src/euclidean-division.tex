@@ -482,13 +482,22 @@ The binomial theorem has a long history. The earliest known references to aspect
 
 \exercises
 
-\begin{routine}
-  \exercise Prove that among any choice of $n+1$ numbers from the set $\{1,\ldots, 2n\}$, there will be two distinct numbers that sum to $2n+1$.
+\begin{starter}
+  \exercise In the empty copy of Pascal's triangle at the end of this chapter, shade all the positions of the odd binomial coefficients. It is not necessary to compute them all.
+  \exercise Prove that $2^n<n!$ for all $n\geq 4$.
+  \exercise Prove that
+  \begin{equation*}
+    \sum_{k=0}^n \binom{n}{k} = 2^n
+  \end{equation*}
+  in three different ways: using the binomial theorem, by a direct proof by induction, and by a combinatorial proof.
   \exercise Show that a number written as $d_{l-1}\cdots d_0$ in its decimal representation is divisible by $11$ if and only if the alternating sum
   \begin{equation*}
     \sum_{i=0}^{l-1}(-1)^{i}d_i
   \end{equation*}
   is divisible by $11$. For example, the number $2541$ is divisible by $11$ because $-2+5-4+1=0$ is divisible by $11$.
+\end{starter}
+
+\begin{routine}
   \exercise Show that for any natural number $n>0$ there is a unique pair of numbers $(m,r)$ such that the only square dividing $r$ is $1$, and
   \begin{equation*}
     n = m^2r.
@@ -516,9 +525,86 @@ The binomial theorem has a long history. The earliest known references to aspect
     \binom{35}{2}+\binom{34}{1},\quad \binom{16}{3}+\binom{12}{2}+\binom{3}{1},\quad\text{and}\quad \binom{12}{4}+\binom{10}{3}+\binom{5}{2}+\binom{4}{1},
   \end{equation*}
   so we can write $629=\combinatoradicnum{35,34}$, $629=\combinatoradicnum{16,12,3}$, and $629=\combinatoradicnum{12,10,5,4}$.
-\end{routine}
+  \exercise \label{exercise:estimates-central-binomial-coefficients}Show that the strict inequalities
+  \begin{equation*}
+    \frac{4^n}{2n+1} < \binom{2n}{n} < 4^n
+  \end{equation*}
+  hold for all $n\geq 1$.
+  \exercise For $n\geq 1$, prove that
+  \begin{equation*}
+    \sum_{k=0}^n\binom{n}{k}(-1)^k = 0.
+  \end{equation*}
+  Conclude that
+  \begin{equation*}
+    \sum_{k=0}^{\lfloor n/2\rfloor}\binom{n}{2k} =\sum_{k=0}^{\lfloor (n-1)/2\rfloor}\binom{n}{2k+1}.
+  \end{equation*}
+  In this formula, the floor $\lfloor x\rfloor$ of a number $x$ is the largest integer below or equal to $x$.
+  \exercise \label{exercise:hockey-stick-identity}\emph{The hockey-stick identity.} Show that
+  \begin{equation*}
+    \sum_{i=k}^m\binom{i}{k}=\binom{m+1}{k+1}.
+  \end{equation*}
+  \exercise \emph{The Chu--Vandermonde identity.}
+  The \define{Chu--Vandermonde identity} asserts that
+  \begin{equation*}
+    \binom{m+n}{k} = \sum_{i=0}^k \binom{m}{i}\binom{n}{k-i}.
+  \end{equation*}
+  \begin{subexenum}
+  \item Use the binomial theorem at the polynomial $(x+1)^m(x+1)^n$ to prove the Chu--Vandermonde identity.
+  \item Use the suggestion of \zcref{figure:chu-vandermonde} to give a lattice-walk interpretation of the Chu--Vandermonde identity.
+  \end{subexenum}
+  \begin{figure}[t]
+    \centering
+    \begin{tikzpicture}[scale=.8,line join=round,line cap=round]
+      
+      \draw[->] (-0.3,0) -- (12.5,0) node[right] {$x$};
+      \draw[->] (0,-0.3) -- (0,4.5) node[above] {$y$};
+      \draw[dashed,thick,BrickRed!50!White] (9.5,-0.5) -- (4.5,4.5);
+      
+      \foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12} {
+        \foreach \y in {0,1,2,3,4} {
+          \draw[thick,CornflowerBlue,fill=white] (\x,\y) circle (2pt);
+        }
+      }
+      
+      \coordinate (A0) at (0,0);
+      \coordinate (A1) at (1,0);
+      \coordinate (A2) at (1,1);
+      \coordinate (A3) at (2,1);
+      \coordinate (A4) at (3,1);
+      \coordinate (A5) at (4,1);
+      \coordinate (A6) at (5,1);
+      \coordinate (A7) at (5,2);
+      \coordinate (A8) at (5,3);
+      \coordinate (A9) at (6,3);
+      \coordinate (A10) at (7,3);
+      \coordinate (A11) at (8,3);
+      \coordinate (A12) at (8,4);
+      \coordinate (A13) at (9,4);
+      \coordinate (A14) at (10,4);
+      \coordinate (A15) at (11,4);
+      \coordinate (A16) at (12,4);
+      
+      \draw[very thick, YellowOrange]
+      (A0) \foreach \i in {1,...,16} { -- (A\i) };
 
-\begin{challenge}
+      \foreach \i in {0,...,16} {
+        \draw[thick, CornflowerBlue, fill=CornflowerBlue] (A\i) circle (2pt);
+      }
+
+      \foreach \x/\y in {9/0, 8/1, 7/2, 6/3, 5/4} {
+        \draw[thick,BrickRed,fill=white] (\x,\y) circle (2pt);
+      }
+
+      \draw[thick,BrickRed,fill=BrickRed] (6,3) circle (2pt);
+    \end{tikzpicture}
+    \caption[The Chu--Vandermonde identity]{Every lattice walk from $(0,0)$ to $(12,4)$ must pass through exactly one of the lattice points on the line $x+y=9$.}
+    \label{figure:chu-vandermonde}
+  \end{figure}
+  \exercise Show that
+  \begin{equation*}
+    \sum_{k=0}^n \binom{n}{k}^2 = \binom{2n}{n}.
+  \end{equation*}
+  The binomial coefficient $\binom{2n}{n}$ is also called the \define{central binomial coefficient}.
   \exercise \label{exercise:zeckendorf}\emph{Zeckendorf's representation theorem}. Show that every natural number has a unique \define{Zeckondorf representation}: For any natural number $n$ there is a unique list $\ell=(d_0,\ldots,d_{l-1})$ of digits $0$ and $1$, such that its leading digit $d_{l-1}$ is nonzero, no two consecutive digits are both $1$, and satisfying the identity
   \begin{equation*}
     n=\sum_{i=0}^{l-1}d_iF_{i+2},
@@ -528,6 +614,18 @@ The binomial theorem has a long history. The earliest known references to aspect
   \item The Zeckendorf representation theorem can be used in the design of any document to get meaningful relative font sizes: If $d_{l-1}\cdots d_0$ is the Zeckendorf representation of a font size $n$, then adding an extra zero at the end gives the Zeckendorf representation $d_{l-1}\cdots d_00$ of a good next font size. If you are working with font size $12$, what is the next sensible font size?
   \item Zeckendorf representations can also be used to convert miles to kilometers with a fair degree of accuracy. Again, given a number $n$ of miles, with Zeckendorf representation $d_{l-1}\cdots d_0$, add a $0$ at the end to get the Zeckendorf representation $d_{l-1}\cdots d_00$ of the number of kilometers. How fast is $65$ mph in kph according to this conversion?
   \end{enumerate}
+\end{routine}
+
+\begin{challenge}
+  \exercise Show that
+  \begin{equation*}
+    \sum_{k=0}^n\prod_{i=0}^m (k+i) = (m+1)!\binom{n+m+1}{m+2}.
+  \end{equation*}
+  \exercise
+  \begin{subexenum}
+  \item Show that in the $n$\supth{} row of Pascal's triangle all the entries are odd precisely when $n=2^k-1$ for some $k$.
+  \item Show that in each row of Pascal's triangle, the number of odd entries is always a power of $2$.
+  \end{subexenum}
 \end{challenge}
 
 %%% Local Variables:
