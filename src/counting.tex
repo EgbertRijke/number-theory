@@ -627,7 +627,7 @@ In the following proposition we prove the number of bijections $[n]\cong[n]$ on 
     
   \end{tikzpicture}
   
-  \caption[The inclusion-exclusion principle]{Five overlapping sets, with their intersections shaded in orange and blue according to the parity of sets they are contained in.}
+  \caption[The inclusion--exclusion principle]{Five overlapping sets, with their intersections shaded in orange and blue according to the parity of sets they are contained in.}
   \label{figure:inclusion-exclusion}
 \end{figure}
 
@@ -1118,6 +1118,18 @@ In the present chapter, we will be content with some very elementary application
 
 \exercises
 
+\begin{starter}
+  \exercise For $n\geq 1$, prove using the binomial theorem and separately using the inclusion--exclusion principle that
+  \begin{equation*}
+    \sum_{k=0}^n\binom{n}{k}(-1)^k = 0.
+  \end{equation*}
+  Conclude that
+  \begin{equation*}
+    \sum_{k=0}^{\lfloor n/2\rfloor}\binom{n}{2k} =\sum_{k=0}^{\lfloor (n-1)/2\rfloor}\binom{n}{2k+1}.
+  \end{equation*}
+  In this formula, the floor $\lfloor x\rfloor$ of a number $x$ is the largest integer below or equal to $x$.
+\end{starter}
+
 \begin{routine}
   \exercise Prove that among any choice of $n+1$ numbers from the set $\{1,\ldots, 2n\}$, there will be two distinct numbers that sum to $2n+1$.
   \exercise Consider an $n$-element set $X$. We call a bijection $f:X\cong X$ \define{transitive} if $X$ is inhabited and for every two elements $x,y\in X$, there exists a natural number $k$ such that $f^k(x)=y$. How many transitive bijections are there on $X$?
@@ -1128,6 +1140,68 @@ In the present chapter, we will be content with some very elementary application
     \mathcal{P}_{\mathrm{odd}}(A) & :=\big\{S\subseteq A\bigm| \text{$S$ is finite and }{\textstyle \sum_{s\in S}s}\text{ is odd}\big\}.
   \end{align*}
   Show that there is a bijection bijection $f:\mathcal{P}_{\mathrm{even}}(A)\to\mathcal{P}_{\mathrm{odd}}(A)$ if and only if the set $A$ contains an odd number. Use this bijection to conclude that for $n\geq 1$, there are exactly $2^{n-1}$ subsets $S\subseteq\{1,\ldots,n\}$ whose sum of elements is even.
+  \exercise \emph{The Chu--Vandermonde identity.}
+  The \define{Chu--Vandermonde identity} asserts that
+  \begin{equation*}
+    \binom{m+n}{k} = \sum_{i=0}^k \binom{m}{i}\binom{n}{k-i}.
+  \end{equation*}
+  \begin{subexenum}
+  \item Use the binomial theorem at the polynomial $(x+1)^m(x+1)^n$ to prove the Chu--Vandermonde identity.
+  \item Use the suggestion of \zcref{figure:chu-vandermonde} to give a lattice-walk interpretation of the Chu--Vandermonde identity.
+  \end{subexenum}
+  \begin{figure}[t]
+    \centering
+    \begin{tikzpicture}[scale=.8,line join=round,line cap=round]
+      
+      \draw[->] (-0.3,0) -- (12.5,0) node[right] {$x$};
+      \draw[->] (0,-0.3) -- (0,4.5) node[above] {$y$};
+      \draw[dashed,thick,BrickRed!50!White] (9.5,-0.5) -- (4.5,4.5);
+      
+      \foreach \x in {0,1,2,3,4,5,6,7,8,9,10,11,12} {
+        \foreach \y in {0,1,2,3,4} {
+          \draw[thick,CornflowerBlue,fill=white] (\x,\y) circle (2pt);
+        }
+      }
+      
+      \coordinate (A0) at (0,0);
+      \coordinate (A1) at (1,0);
+      \coordinate (A2) at (1,1);
+      \coordinate (A3) at (2,1);
+      \coordinate (A4) at (3,1);
+      \coordinate (A5) at (4,1);
+      \coordinate (A6) at (5,1);
+      \coordinate (A7) at (5,2);
+      \coordinate (A8) at (5,3);
+      \coordinate (A9) at (6,3);
+      \coordinate (A10) at (7,3);
+      \coordinate (A11) at (8,3);
+      \coordinate (A12) at (8,4);
+      \coordinate (A13) at (9,4);
+      \coordinate (A14) at (10,4);
+      \coordinate (A15) at (11,4);
+      \coordinate (A16) at (12,4);
+      
+      \draw[very thick, YellowOrange]
+      (A0) \foreach \i in {1,...,16} { -- (A\i) };
+
+      \foreach \i in {0,...,16} {
+        \draw[thick, CornflowerBlue, fill=CornflowerBlue] (A\i) circle (2pt);
+      }
+
+      \foreach \x/\y in {9/0, 8/1, 7/2, 6/3, 5/4} {
+        \draw[thick,BrickRed,fill=white] (\x,\y) circle (2pt);
+      }
+
+      \draw[thick,BrickRed,fill=BrickRed] (6,3) circle (2pt);
+    \end{tikzpicture}
+    \caption[The Chu--Vandermonde identity]{Every lattice walk from $(0,0)$ to $(12,4)$ must pass through exactly one of the lattice points on the line $x+y=9$.}
+    \label{figure:chu-vandermonde}
+  \end{figure}
+  \exercise Show that
+  \begin{equation*}
+    \sum_{k=0}^n \binom{n}{k}^2 = \binom{2n}{n}.
+  \end{equation*}
+  The binomial coefficient $\binom{2n}{n}$ is also called the \define{central binomial coefficient}.
 \end{routine}
 
 \begin{challenge}
@@ -1145,47 +1219,6 @@ In the present chapter, we will be content with some very elementary application
   \end{subexenum}
   \exercise (Erd\H{o}s--Szekeres) Show that any sequence $a_1,\ldots,a_{mn+1}$ of real numbers contains either an increasing subsequence of length $m+1$ or a decreasing subsequence of length $n+1$.
 \end{challenge}
-
-\cleardoublepage
-
-\thispagestyle{empty}
-
-\begin{figure}[p]
-  \makebox[\textwidth][c]{%
-  \begin{tikzpicture}[
-    x=.97cm,
-    every node/.style={
-      draw,
-      thick,
-      circle,
-      minimum size=6mm,
-      inner sep=0pt,
-      align=center
-    }]
-
-    \foreach \n in {0,...,15}{
-      \foreach \r in {0,...,\n}{
-        \node (n\n\r) at (\r-\n/2,-\n) {};
-      }
-    }
-    
-    \foreach \n in {0,...,14}{
-      \pgfmathtruncatemacro{\nn}{\n+1}
-      \foreach \r in {0,...,\n}{
-        \pgfmathtruncatemacro{\rp}{\r+1}
-        \draw[thick] (n\n\r) -- (n\nn\r) (n\n\r) -- (n\nn\rp);
-      }
-    }
-  \end{tikzpicture}}
-
-  \caption[Parity in Pascal's triangle]
-  {Shade all the circles in which the binomial coefficient is odd.}
-  \label{figure:parity-pascals-triangle}
-\end{figure}
-
-\clearpage
-
-\thispagestyle{empty}
 
 %%% Local Variables:
 %%% mode: latex
