@@ -10,7 +10,7 @@ with integer coefficients $a_0,\ldots,a_k$. The objective of a linear Diophantin
 
 Some preorders $(P,\leq)$ satisfy the property that for any two elements $a,b\in P$ there is a greatest element below both of them. This property can be formulated succinctly as follows: An element $d$ is a greatest element below $a$ and $b$ if it satisfies the logical equivalence
 \begin{equation*}
-  (x \leq a) \land (x \leq b) \Leftrightarrow (x \leq d)
+  (x \leq a) \land (x \leq b) \quadLeftrightarrow (x \leq d)
 \end{equation*}
 for every element $x\in P$. If $d$ satisfies this property, we also say that $d$ is the \emph{meet} of $a$ and $b$. It is common to write $a\wedge b$ for the meet of $a$ and $b$, if $P$ is a poset in which any two elements have a meet.
 
@@ -27,7 +27,7 @@ We wouldn't have this discussion if it didn't apply for us. Indeed, we will show
 \begin{definition}
   Consider two integers $a$ and $b$. An integer $d$ is said to be a \define{greatest common divisor} of $a$ and $b$ if it satisfies the following logical equivalence
   \begin{equation*}
-    (x\mid a)\land(x\mid b) \Leftrightarrow (x\mid d)
+    (x\mid a)\land(x\mid b) \quadLeftrightarrow (x\mid d)
   \end{equation*}
   for every integer $x$.
 \end{definition}
@@ -37,7 +37,7 @@ Thus, a greatest common divisor of $a$ and $b$ is an integer $d$ that divides bo
 \begin{example}
   The greatest common divisor of $0$ and $0$ is $0$. To see this, simply note that the proposition
   \begin{equation*}
-    (x\mid 0)\land(x\mid 0) \Leftrightarrow (x\mid 0)
+    (x\mid 0)\land(x\mid 0) \quadLeftrightarrow (x\mid 0)
   \end{equation*}
   is true because any proposition is logically equivalent to the conjunction with itself. Here we see why it was relevant to note that the word "greatest" refers to the divisibility ordering: Any integer is a divisor of $0$, but none of them are the greatest in the standard ordering $\leq$.
 \end{example}
@@ -79,7 +79,7 @@ The following proposition is a must-know fact about the integers.
 \begin{proposition}\label{proposition:coprime-divides-product}
   Consider two relatively prime integers $a$ and $b$, and an arbitrary integer $c$. Then we have
   \begin{equation*}
-    a\mid bc \Leftrightarrow a\mid c.
+    a\mid bc \quadLeftrightarrow a\mid c.
   \end{equation*}
 \end{proposition}
 
@@ -111,7 +111,7 @@ but it doesn't reveal much about how the integers $k$ and $l$ can be found, or e
 \begin{proof}
   Suppose that $d$ is a divisor of $a$. Then we claim that $d\mid b$ if and only if $d\mid r$. Indeed, since $b=qa +r$ it follows that $b$ is a linear combination of $a$ and $r$, and also that $r$ is a linear combination of $a$ and $b$. Thus, any divisor of $a$ and $b$ is also a divisor of $r$, and any divisor of $a$ and $r$ is also a divisor of $b$. In other words, we have
   \begin{equation*}
-    d\mid b \Leftrightarrow d\mid r.
+    d\mid b \quadLeftrightarrow d\mid r.
   \end{equation*}
   It follows that $d$ is a common divisor of $a$ and $b$ if and only if $d$ is a common divisor of $a$ and $r$. This implies that their greatest common divisors coincide.
 \end{proof}

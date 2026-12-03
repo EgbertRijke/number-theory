@@ -225,7 +225,7 @@ By the previous lemma, we can test whether an integer is relatively prime to $n$
   \end{equation*}
   To see this, note that $x$ is relatively prime to a number $k$ if and only if $x\pmod{k}$ is relatively prime to $k$. Thus, we have to show that
   \begin{equation*}
-    \gcd(x,mn)=1\quad\Leftrightarrow\quad\gcd(x,m)=1~\text{and}~\gcd(x,n)=1.
+    \gcd(x,mn)=1\quadLeftrightarrow\gcd(x,m)=1~\text{and}~\gcd(x,n)=1.
   \end{equation*}
   For the forward direction, suppose that $\gcd(x,mn)=1$. In this case, any $d$ dividing both $x$ and $m$ is also a common divisor of $x$ and $mn$ so it must be $1$. Thus, it is clear that if $\gcd(x,mn)=1$, then $\gcd(x,m)=\gcd(x,n)=1$.
 
@@ -646,7 +646,7 @@ In the previous example, one might wonder whether it matters whether we define $
 \begin{theorem}[The M\"obius Inversion Formula]
   Consider two arithmetic functions $f$ and $g$. Then we have
   \begin{equation*}
-    g(n)=\sum_{d\mid n}f(d)\quad\Leftrightarrow\quad f(n)=\sum_{d\mid n}\mu(d)g\left(\frac{n}{d}\right).
+    g(n)=\sum_{d\mid n}f(d)\quadLeftrightarrow f(n)=\sum_{d\mid n}\mu(d)g\left(\frac{n}{d}\right).
   \end{equation*}
   In other words, if $g=1\ast f$ then $f=\mu\ast g$.
 \end{theorem}
@@ -707,7 +707,7 @@ In the previous example, one might wonder whether it matters whether we define $
   \begin{subexenum}
   \item Show that
     \begin{equation*}
-      \sigma(p^m)\mid \sigma(p^n)\quad\Leftrightarrow\quad m+1\mid n+1.
+      \sigma(p^m)\mid \sigma(p^n)\quadLeftrightarrow m+1\mid n+1.
     \end{equation*}
   \item Let $d:=\gcd(m+1,n+1)$. Show that
     \begin{equation*}

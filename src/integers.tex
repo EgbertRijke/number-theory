@@ -407,7 +407,7 @@ In \zcref{section:integer-arithmetic} we will use the integer induction principl
 \begin{proof}
   Consider a property $P(a)$ of the integers, such that $P(0)$ is true and for which the logical equivalence
   \begin{equation*}
-    P(a)\Leftrightarrow P(a+1)
+    P(a)\quadLeftrightarrow P(a+1)
   \end{equation*}
   holds. In order to show that $P(a)$ is true for every integer $a$, we will use the recursion principle for $\mathbb{Z}$. Thus, we have to construct a set $A$ equipped with an element $a_0\in A$ and a bijection $s:A\cong A$. We define the set $A$ by
   \begin{equation*}
@@ -600,7 +600,7 @@ Before we start proving the laws of addition and the additive inverse of the int
   \end{equation*}
   so the base case holds. To see that
   \begin{equation*}
-    f^{a+b}(x)=f^b(f^a(x)) \quad\Leftrightarrow\quad f^{a+(b+1)}(x)=f^{b+1}(f^a(x))
+    f^{a+b}(x)=f^b(f^a(x)) \quadLeftrightarrow f^{a+(b+1)}(x)=f^{b+1}(f^a(x))
   \end{equation*}
   note that $f^{a+(b+1)}(x)=f(f^{a+b}(x))$ and $f^{b+1}(f^a(x))=f(f^b(f^a(x)))$. Furthermore, since $f$ is a bijection, it follows that $f(y)=f(z)$ if and only if $y=z$. In our case we get:
   \begin{align*}
@@ -640,7 +640,7 @@ Before we start proving the laws of addition and the additive inverse of the int
   \end{equation*}
   Similarly, we note that $0+a=a$ by induction on $a$. The base case is covered in the previous step. For the inductive step, we have to show that
   \begin{equation*}
-    0+a=a\quad\Leftrightarrow\quad 0+(a+1)=a+1.
+    0+a=a\quadLeftrightarrow 0+(a+1)=a+1.
   \end{equation*}
   This can be seen by chaining the injectivity of the successor function and associativity:
   \begin{align*}
@@ -655,7 +655,7 @@ Before we start proving the laws of addition and the additive inverse of the int
   
   The two unit laws $a+0=a$ and $0+a=a$ combined settle the base case for the inductive proof that $a+b=b+a$. For the inductive step, we have to show that
   \begin{equation*}
-    a+b=b+a \quad\Leftrightarrow\quad a+(b+1)=(b+1)+a.
+    a+b=b+a \quadLeftrightarrow a+(b+1)=(b+1)+a.
   \end{equation*}
   This follows from the injectivity of the successor function and the left and right successor laws that we have previously shown.
 \end{proof}
@@ -687,7 +687,7 @@ Next, we define multiplication of integers.
   \end{equation*}
   For the inductive step, we have to show that
   \begin{equation*}
-    \forall_{a,b\in\mathbb{Z}}a(b+c)=ab+ac\quad\Leftrightarrow\quad \forall_{a,b\in\mathbb{Z}} a(b+(c+1))=ab+a(c+1).
+    \forall_{a,b\in\mathbb{Z}}a(b+c)=ab+ac\quadLeftrightarrow \forall_{a,b\in\mathbb{Z}} a(b+(c+1))=ab+a(c+1).
   \end{equation*}
   For the forward implication, assume that $a(b+c)=ab+ac$ is true for any two integers $a$ and $b$. Then we have
   \begin{equation*}

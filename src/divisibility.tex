@@ -228,7 +228,7 @@ The diagram displayed in \zcref{figure:hasse-diagram-120} is the \emph{Hasse dia
 
 Despite lacking antisymmetry, the preorder of the integers with divisibility is essentially equivalent to the poset of natural numbers with divisibility. For every integer $a$ there is a unique natural number $n$ satisfying $n\mid a$ and $a\mid n$. This unique number is of course the absolute value of $a$. The absolute value function $x\mapsto |x|$ preserves divisibility, which means that $a\mid b$ implies $|a| \mid |b|$, and it satisfies the logical equivalence
 \begin{equation*}
-  (a\mid b)\land (b\mid a) \Leftrightarrow |a|=|b|
+  (a\mid b)\land (b\mid a) \quadLeftrightarrow |a|=|b|
 \end{equation*}
 for any integer $a$ and any natural number $n$. Order preserving maps $f : (P,\leq_P) \to (Q,\leq_Q)$ from a preorder $(P,\leq_P)$ to a poset $(Q,\leq_Q)$ that satisfy the logical equivalence $(x\leq_P y)\land (y\leq_P x) \Leftrightarrow f(x)=f(y)$ for every $x,y\in P$ are also called \emph{poset reflections}. Every preorder has a poset refection, but we will not need to go into that aspect of order theory in this course.
 
@@ -307,7 +307,7 @@ The set of ideals of $\mathbb{Z}$ is ordered by inclusion: We write $I\subseteq 
   Show that $a^5-a$ is divisible by $30$ for every integer $a$.  
   \exercise Show that for any two positive integers $a \leq b$ there is a unique integer $a\leq x \leq b$ satisfying the logical equivalence
   \begin{equation*}
-    2^k\mid x\quad\Leftrightarrow\quad 2^k\mid \lcm(a,\ldots,b)
+    2^k\mid x\quadLeftrightarrow 2^k\mid \lcm(a,\ldots,b)
   \end{equation*}
   for every $k\geq 0$.
 \end{routine}
