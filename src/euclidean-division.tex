@@ -530,15 +530,15 @@ The binomial theorem has a long history. The earliest known references to aspect
     \binom{35}{2}+\binom{34}{1},\quad \binom{16}{3}+\binom{12}{2}+\binom{3}{1},\quad\text{and}\quad \binom{12}{4}+\binom{10}{3}+\binom{5}{2}+\binom{4}{1},
   \end{equation*}
   so we can write $629=\combinatoradicnum{35,34}$, $629=\combinatoradicnum{16,12,3}$, and $629=\combinatoradicnum{12,10,5,4}$.
+  \exercise \label{exercise:hockey-stick-identity}\emph{The hockey-stick identity.} Show that
+  \begin{equation*}
+    \sum_{i=k}^m\binom{i}{k}=\binom{m+1}{k+1}.
+  \end{equation*}
   \exercise Show that
   \begin{equation*}
     \sum_{k=0}^{\lfloor n/2\rfloor} \binom{n-k}{k}=F_{n+1},
   \end{equation*}
   where $F_{n+1}$ is the $(n+1)$\supst{} Fibonacci number.
-  \exercise \label{exercise:hockey-stick-identity}\emph{The hockey-stick identity.} Show that
-  \begin{equation*}
-    \sum_{i=k}^m\binom{i}{k}=\binom{m+1}{k+1}.
-  \end{equation*}
   \exercise \label{exercise:zeckendorf}\emph{Zeckendorf's representation theorem}. Show that every natural number has a unique \define{Zeckondorf representation}: For any natural number $n$ there is a unique list $\ell=(d_0,\ldots,d_{l-1})$ of digits $0$ and $1$, such that its leading digit $d_{l-1}$ is nonzero, no two consecutive digits are both $1$, and satisfying the identity
   \begin{equation*}
     n=\sum_{i=0}^{l-1}d_iF_{i+2},
