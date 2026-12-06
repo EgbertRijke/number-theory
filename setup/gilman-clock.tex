@@ -107,7 +107,7 @@
 
 \newcommand*\GilmanClock[1][]{%
   \begingroup
-  \pgfkeys{/gilman,hours=12,minutes=47,radius=50mm,surround=true,letter warp=gilman,#1}%
+  \pgfkeys{/gilman,hours=12,minutes=47,radius=18mm,surround=true,letter warp=gilman,#1}%
   \edef\GilmanElapsed{\fpeval{\GilmanMinuteCount*\GilmanHours+\GilmanMinutes}}%
   \edef\GilmanHourAngle{\fpeval{360*\GilmanElapsed/(\GilmanMinuteCount*\GilmanHourCount)}}%
   \edef\GilmanMinuteAngle{\fpeval{360*\GilmanMinutes/\GilmanMinuteCount}}%
