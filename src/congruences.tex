@@ -26,10 +26,8 @@ Carl Friedrich Gauss introduced the congruence relations in his \emph{Disquisiti
 
 \begin{figure}[t]
   \centering
-  \directlua{clockwarp = require([[src.clock-warp]])}
-  \input{src/swiss-clock.tex}
-  \SwissClock[hours=10,minutes=10,seconds=32.04]
-  \caption[The $12$-hour clock]{The $12$-hour clock contains two systems of modular arithmetic: A system with modulus $12$ to mark the hours and a system with modulus $60$ to mark the minutes.}
+  \GilmanClock[radius=28mm]
+  \caption[The $12$-hour clock of the Gilman tower]{The $12$-hour clock contains two systems of modular arithmetic: A system with modulus $12$ to mark the hours and a system with modulus $60$ to mark the minutes. The clock displayed here is modeled after the clocks on the Gilman tower at the Homewood campus of Johns Hopkins University.}
   \label{figure:clock}
 \end{figure}
 

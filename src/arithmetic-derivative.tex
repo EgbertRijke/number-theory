@@ -1,0 +1,45 @@
+\chapter{Notes on the Arithmetic Derivative}
+
+\section{The Arithmetic Derivative}
+
+\begin{definition}
+  The \define{arithmetic derivative} is a function $D:\mathbb{N}\to\mathbb{N}$ such that $D(0)=0$, $D(1)=1$, $D(p)=1$ for any prime $p$, and satisfying the product rule
+  \begin{equation*}
+    D(mn)=mD(n)+D(m)n.
+  \end{equation*}
+\end{definition}
+
+\begin{lemma}
+  For any $n$, we have
+  \begin{equation*}
+    D(n)=n\sum_{p\mid n}\frac{\nu_p(n)}{p}.
+  \end{equation*}
+\end{lemma}
+
+\begin{lemma}
+  A positive integer $n$ is square-free if and only if
+  \begin{equation*}
+    \gcd(n,D(n))=1.
+  \end{equation*}
+\end{lemma}
+
+\begin{definition}
+  Write $\ell(n):=D(n)/n$, so that
+  \begin{equation*}
+    l(n)=\sum_{p\mid n}\frac{\nu_p(n)}{p}.
+  \end{equation*}
+\end{definition}
+
+\begin{theorem}
+  For each $n\geq 1$, define
+  \begin{equation*}
+    Q(n):=\prod_{\substack{p\mid n\\ p\nmid\nu_p(n)}} p.
+  \end{equation*}
+  Then $Q(n)$ is the least positive integer satisfying $Q(n)\ell(n)\in\mathbb{Z}$. That is, $Q(n)$ is the denominator of reduced fraction representation of $\ell(n)$.
+\end{theorem}
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "number-theory"
+%%% TeX-engine: luatex
+%%% End:

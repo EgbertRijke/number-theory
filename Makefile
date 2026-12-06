@@ -141,7 +141,9 @@ __omnibus:
 			"engine=$(ENGINE)" "latexmk=$(LATEXMK)" \
 			"latexflags=$(LATEXFLAGS)" "latexmkflags=$(LATEXMKFLAGS)" \
 			"profile=$(PROFILE)" "suffix=$(SUFFIX)"; \
-		cksum setup/*.lua src/*.lua; \
+		for f in setup/*.lua src/*.lua; do \
+			if [ -f "$$f" ]; then cksum "$$f"; fi; \
+		done; \
 	}; \
 	if [ "$(MODE)" = quick ]; then \
 		echo "==> Quick build: $$job.pdf"; \
@@ -216,7 +218,9 @@ __volume_set:
 			"engine=$(ENGINE)" "latexmk=$(LATEXMK)" \
 			"latexflags=$(LATEXFLAGS)" "latexmkflags=$(LATEXMKFLAGS)" \
 			"profile=$(PROFILE)" "suffix=$(SUFFIX)"; \
-		cksum setup/*.lua src/*.lua; \
+		for f in setup/*.lua src/*.lua; do \
+			if [ -f "$$f" ]; then cksum "$$f"; fi; \
+		done; \
 	}; \
 	needs_rebuild() { \
 		check_job="$$1"; check_mode="$${2-full}"; \

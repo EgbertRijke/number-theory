@@ -1,0 +1,126 @@
+\directlua{
+  gilmanwarp = require([[setup.gilman-clock-warp]])
+  gilmanhands = require([[setup.gilman-clock-hand-profile]])
+}
+\newif\ifGilmanSurround
+\pgfkeys{/gilman/.is family,/gilman,
+  radius/.store in=\GilmanRadius,
+  hours/.store in=\GilmanHours,minutes/.store in=\GilmanMinutes,
+  surround/.is if=GilmanSurround,
+  letter warp/.is choice,
+  letter warp/gilman/.code={\def\GilmanWarp{gilman}},
+  letter warp/bernoulli/.code={\def\GilmanWarp{bernoulli}}}
+
+\newcommand*\GilmanStop[2]{color(\fpeval{25*(#1)/\GilmanLip}bp)=(#2)}
+\newcommand*\GilmanBetween[3]{((#1)+(#3)*((#2)-(#1)))}
+\edef\GilmanDeclareFinish{\noexpand\pgfdeclareradialshading
+  {GilmanMoulding}{\noexpand\pgfpointorigin}{%
+    \GilmanStop{0}{GilmanPlaster};
+    \GilmanStop{\GilmanTrackOuter}{GilmanPlaster};
+    \GilmanStop{\GilmanBetween{\GilmanTrackOuter}{\GilmanBezel}{.84}}{GilmanBezelApproach};
+    \GilmanStop{\GilmanBezel}{GilmanBezelShade};
+    \GilmanStop{\GilmanBetween{\GilmanBezel}{\GilmanInnerBead}{.34}}{GilmanBezelLight};
+    \GilmanStop{\GilmanInnerBead}{GilmanInnerShade};
+    \GilmanStop{\GilmanBetween{\GilmanInnerBead}{\GilmanOuterBead}{.48}}{GilmanBeadLight};
+    \GilmanStop{\GilmanOuterBead}{GilmanOuterShade};
+    \GilmanStop{\GilmanBetween{\GilmanOuterBead}{\GilmanRoll}{.42}}{GilmanRollLight};
+    \GilmanStop{\GilmanRoll}{GilmanRollShade};
+    \GilmanStop{\GilmanBetween{\GilmanRoll}{\GilmanLip}{.55}}{GilmanBeadLight};
+    \GilmanStop{\GilmanLip}{GilmanLipShade};color(50bp)=(GilmanLipShade)}}
+\GilmanDeclareFinish
+
+\newcommand*\GilmanKeystone{%
+  \begin{scope}[shift={(\GilmanKeyAxis,0)}]
+    \foreach \side in {-1,1}{%
+      \begin{scope}[xscale=\side]
+        \path[gilman fillet] (.007,\GilmanKeyTop)
+          .. controls (.016,\GilmanKeyTop) and (.020,\GilmanKeyCrest)
+          .. (.054,\GilmanKeyCrest)
+          .. controls (.055,{\GilmanKeyTop+.028}) and (.090,{\GilmanKeyTop+.037})
+          .. (.123,\GilmanKeyTop) -- (.097,\GilmanKeyTop)
+          .. controls (.080,{\GilmanKeyTop+.018}) and (.066,{\GilmanKeyTop+.016})
+          .. (.052,{\GilmanKeyTop+.048})
+          .. controls (.036,{\GilmanKeyTop+.030}) and (.031,\GilmanKeyTop)
+          .. (.023,\GilmanKeyTop) -- cycle;
+      \end{scope}}
+    \path[gilman fillet]
+      (-\GilmanKeyFootHalf,\GilmanKeyFoot) -- (\GilmanKeyFootHalf,\GilmanKeyFoot)
+      -- (\GilmanKeyShoulderHalf,\GilmanKeyShoulder)
+      -- (-\GilmanKeyShoulderHalf,\GilmanKeyShoulder) -- cycle;
+    \fill[GilmanPlaster]
+      ({-\GilmanKeyFootHalf+.012},{\GilmanKeyFoot+.012})
+      -- ({\GilmanKeyFootHalf-.012},{\GilmanKeyFoot+.012})
+      -- ({\GilmanKeyShoulderHalf-.012},{\GilmanKeyShoulder-.012})
+      -- ({-\GilmanKeyShoulderHalf+.012},{\GilmanKeyShoulder-.012}) -- cycle;
+    \path[gilman fillet]
+      (-\GilmanKeyCapHalf,\GilmanKeyShoulder) rectangle (\GilmanKeyCapHalf,\GilmanKeyTop);
+  \end{scope}}
+
+\newcommand*\GilmanMark[1]{%
+  \edef\GilmanStart{\fpeval{90-360*#1/\GilmanMinuteCount-\GilmanMinuteArc/2}}%
+  \edef\GilmanEnd{\fpeval{\GilmanStart+\GilmanMinuteArc}}%
+  \fill[GilmanInk] (\GilmanStart:\GilmanTrackInner) -- (\GilmanStart:\GilmanTrackOuter)
+    arc[start angle=\GilmanStart,end angle=\GilmanEnd,radius=\GilmanTrackOuter]
+    -- (\GilmanEnd:\GilmanTrackInner)
+    arc[start angle=\GilmanEnd,end angle=\GilmanStart,radius=\GilmanTrackInner] -- cycle;}
+
+\newcommand*\GilmanNumeral[3]{%
+  \begin{scope}[rotate={-360*#1/\GilmanHourCount}]
+    \directlua{gilmanwarp.draw([[#2]],[[#3]],\GilmanBaseline,\GilmanCapLine,
+      \GilmanLetterCompression,\GilmanLetterWeight,\GilmanLetterGap,[[\GilmanWarp]])}%
+  \end{scope}}
+
+\newcommand*\GilmanDial{%
+  \path[gilman plate] (0,0) circle[radius=\GilmanTrackOuter];
+  \fill[GilmanFilletLight] (0,0) circle[radius=\GilmanTrackInner];
+  \path[gilman plate]
+    (0,0) circle[radius=\GilmanCapLine];
+  \fill[GilmanFilletLight] (0,0) circle[radius=\GilmanBaseline];
+  \shade[top color=GilmanStoneShade,middle color=GilmanStone,
+    bottom color=GilmanCenterLight,shading angle=39]
+    (0,0) circle[radius=\GilmanFieldRadius];
+  \foreach \markindex in {0,...,\inteval{\GilmanMinuteCount-1}}{\GilmanMark{\markindex}}
+  \GilmanNumerals{\GilmanNumeral}}
+
+\newcommand*\GilmanHand[2]{%
+  \begin{scope}[rotate={-#1}]
+    \directlua{gilmanhands.draw([[#2]])}%
+  \end{scope}}
+
+\newcommand*\GilmanCastShadow[5]{%
+  \ifdim\GilmanShadowStrength pt>0pt
+    \foreach \sx/\wx in {-2/1,-1/4,0/6,1/4,2/1}{%
+      \foreach \sy/\wy in {-2/1,-1/4,0/6,1/4,2/1}{%
+        \edef\GilmanAlpha{\fpeval{1-(1-#4*\GilmanShadowStrength/100)^(\wx*\wy/256)}}%
+        \begin{scope}[shift={({#1+\sx*#3},{#2+\sy*#3})},
+            transparency group,opacity=\GilmanAlpha,
+            gilman hand/.style={fill=GilmanShadow},
+            gilman fillet/.style={fill=GilmanShadow}]
+          \colorlet{GilmanPlaster}{GilmanShadow}%
+          #5%
+        \end{scope}}}%
+  \fi}
+\newcommand*\GilmanHands{%
+  \GilmanHand{\GilmanHourAngle}{\GilmanHourProfile}%
+  \GilmanHand{\GilmanMinuteAngle}{\GilmanMinuteProfile}%
+  \path[gilman hand] (0,0) circle[radius=\GilmanHubRadius];}
+
+\newcommand*\GilmanClock[1][]{%
+  \begingroup
+  \pgfkeys{/gilman,hours=12,minutes=47,radius=50mm,surround=true,letter warp=gilman,#1}%
+  \edef\GilmanElapsed{\fpeval{\GilmanMinuteCount*\GilmanHours+\GilmanMinutes}}%
+  \edef\GilmanHourAngle{\fpeval{360*\GilmanElapsed/(\GilmanMinuteCount*\GilmanHourCount)}}%
+  \edef\GilmanMinuteAngle{\fpeval{360*\GilmanMinutes/\GilmanMinuteCount}}%
+  \begin{tikzpicture}[x=\GilmanRadius,y=\GilmanRadius]
+    \ifGilmanSurround
+      \GilmanCastShadow{.00917}{-.01834}{.01482}{1}{%
+        \fill[GilmanShadow] (0,0) circle[radius=\GilmanLip];
+        \GilmanKeystone}%
+      \shade[shading=GilmanMoulding] (0,0) circle[radius=\GilmanLip];
+      \GilmanKeystone
+    \fi
+    \GilmanDial
+    \GilmanCastShadow{.00635}{-.01341}{.00706}{.90}{\GilmanHands}%
+    \GilmanHands
+  \end{tikzpicture}%
+  \endgroup}

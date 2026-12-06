@@ -1,0 +1,78 @@
+\definecolor{GilmanPlaster}{HTML}{F8F3E7}
+\definecolor{GilmanStone}{HTML}{D7D7D5}
+\definecolor{GilmanInk}{HTML}{2F2D28}
+\definecolor{GilmanShadow}{HTML}{534B3F}
+\newcommand*\GilmanShadowStrength{37}
+
+\newcommand*\GilmanMix[4]{%
+  \colorlet{#1}{#3!\fpeval{#4*\GilmanShadowStrength}!#2}}
+\GilmanMix{GilmanBezelApproach}{GilmanPlaster}{GilmanShadow}{.12}
+\GilmanMix{GilmanBezelShade}{GilmanPlaster}{GilmanShadow}{.72}
+\GilmanMix{GilmanBezelLight}{GilmanPlaster}{white}{.50}
+\GilmanMix{GilmanInnerShade}{GilmanPlaster}{GilmanShadow}{.47}
+\GilmanMix{GilmanBeadLight}{GilmanPlaster}{white}{.65}
+\GilmanMix{GilmanOuterShade}{GilmanPlaster}{GilmanShadow}{.58}
+\GilmanMix{GilmanRollLight}{GilmanPlaster}{white}{.40}
+\GilmanMix{GilmanRollShade}{GilmanPlaster}{GilmanShadow}{.59}
+\GilmanMix{GilmanLipShade}{GilmanPlaster}{GilmanShadow}{.78}
+\GilmanMix{GilmanFilletLight}{GilmanPlaster}{white}{.48}
+\GilmanMix{GilmanFilletShade}{GilmanPlaster}{GilmanShadow}{.54}
+\GilmanMix{GilmanStoneLight}{GilmanStone}{white}{.38}
+\GilmanMix{GilmanStoneShade}{GilmanStone}{GilmanShadow}{.13}
+\GilmanMix{GilmanCenterLight}{GilmanStone}{white}{.33}
+\GilmanMix{GilmanInkLight}{GilmanInk}{white}{.12}
+\tikzset{
+  gilman fillet/.style={top color=GilmanFilletLight,middle color=GilmanPlaster,
+    bottom color=GilmanFilletShade,shading angle=39},
+  gilman plate/.style={top color=GilmanStoneLight,middle color=GilmanStone,
+    bottom color=GilmanStoneShade,shading angle=39},
+  gilman hand/.style={top color=GilmanInkLight,bottom color=GilmanInk,shading angle=39}}
+
+\newcommand*\GilmanTrackOuter{1}
+\newcommand*\GilmanTrackInner{.922}
+\newcommand*\GilmanCapLine{.888}
+\newcommand*\GilmanBaseline{.568}
+\newcommand*\GilmanFieldRadius{.528}
+\newcommand*\GilmanHubRadius{.080}
+\newcommand*\GilmanMinuteCount{60}
+\newcommand*\GilmanHourCount{12}
+\newcommand*\GilmanMinuteArc{3.7}
+
+\newcommand*\GilmanBezel{1.084}
+\newcommand*\GilmanInnerBead{1.14}
+\newcommand*\GilmanOuterBead{1.18}
+\newcommand*\GilmanRoll{1.30}
+\newcommand*\GilmanLip{1.35}
+
+\newcommand*\GilmanNumerals[1]{%
+  #1{0}{XII}{-.072,.026,.095}%
+  #1{1}{I}{.002}%
+  #1{2}{II}{-.034,.031}%
+  #1{3}{III}{-.071,0,.063}%
+  #1{4}{IIII}{-.096,-.034,.033,.097}%
+  #1{5}{V}{-.005}%
+  #1{6}{VI}{-.044,.056}%
+  #1{7}{VII}{-.073,.020,.084}%
+  #1{8}{VIII}{-.093,-.006,.062,.126}%
+  #1{9}{IX}{-.064,.043}%
+  #1{10}{X}{-.003}%
+  #1{11}{XI}{-.049,.055}}
+\newcommand*\GilmanLetterCompression{.375}
+\newcommand*\GilmanLetterWeight{.014}
+\newcommand*\GilmanLetterGap{.006}
+
+\newcommand*\GilmanHourProfile{%
+  0/.10,.08/.10,.15/.143,.20/.123,.27/.097,.32/.083,%
+  .40/.16,.45/.125,.53/.058,.64/.046,.69/0}
+\newcommand*\GilmanMinuteProfile{%
+  0/.08,.08/.08,.15/.12,.28/.094,.45/.069,.58/.058,%
+  .64/.13,.70/.078,.80/.052,.90/.041,.97/0}
+
+\newcommand*\GilmanKeyAxis{-.005}
+\newcommand*\GilmanKeyFoot{1.21}
+\newcommand*\GilmanKeyShoulder{1.59}
+\newcommand*\GilmanKeyTop{1.66}
+\newcommand*\GilmanKeyCrest{1.75}
+\newcommand*\GilmanKeyFootHalf{.1225}
+\newcommand*\GilmanKeyShoulderHalf{.138}
+\newcommand*\GilmanKeyCapHalf{.185}
