@@ -771,18 +771,24 @@ In the previous example, one might wonder whether it matters whether we define $
   \begin{subexenum}
   \item Show that
     \begin{equation*}
+      f^{-1}(p)=-f(p)\qquad\text{and}\qquad f^{-1}(p^2)=f(p)^2-f(p^2)
+    \end{equation*}
+    for every prime number $p$.
+  \item Show that
+    \begin{equation*}
       f^{-1}(n)=\mu(n)f(n)
     \end{equation*}
     for every square-free natural number $n$.
   \item Show that
     \begin{equation*}
-      f^{-1}(p)=-f(p)\qquad\text{and}\qquad f^{-1}(p^2)=f(p^2)-f(p)^2
+      f^{-1}(p^m) = \sum_{k=1}^m (-1)^k\left(\sum_{\substack{i_1+\cdots +i_k=m\\ i_1,\ldots,i_k\geq 1}}f(p^{i_1})\cdots f(p^{i_k})\right)
     \end{equation*}
-    for every prime number $p$.
-  \item Show that
+    for every prime $p$ and every $m\geq 1$.
+  \item Show that $f$ is completely multiplicative if and only if
     \begin{equation*}
-      f^{-1}(p^m) = \sum_{k=1}^m (-1)^k\left(\sum_{\substack{i_1+\cdots +i_k=m\\ i_1,\ldots,i_k\geq 1}}f(p^{i_1})\cdots f(p^{i_k})\right).
+      f^{-1}(n)=\mu(n)f(n)
     \end{equation*}
+    for every positive integer $n$.
   \end{subexenum}
   \exercise Consider a prime $p$. Show that
   \begin{equation*}
@@ -796,7 +802,7 @@ In the previous example, one might wonder whether it matters whether we define $
   \item Show that the function $n\mapsto R_n(k)$ is multiplicative, for each $k>0$.
   \item Show that the number of integers $0\leq x<n$ of order $k$ is given by the quantity
     \begin{equation*}
-      A_n(k):=\sum_{d\mid k}\mu\left(\tfrac{k}{d}\right)R_n(k).
+      A_n(k):=\sum_{d\mid k}\mu\left(\tfrac{k}{d}\right)R_n(d).
     \end{equation*}
   \end{subexenum}
   \exercise Consider a natural number of the form $n=2^kp$, where $p$ is an odd prime. Show that the following are equivalent:
@@ -844,16 +850,16 @@ In the previous example, one might wonder whether it matters whether we define $
   \begin{equation*}
     \sigma(2^n-1) = \prod_{\substack{p~\text{odd prime}\\d:=\ord_p(2)\mid n}}\frac{p^{\nu_p(2^d-1)+\nu_p(n/d)+1}-1}{p-1}.
   \end{equation*}
-  \exercise Let $\Omega$ be the arithmetic function given by
-  \begin{equation*}
-    \Omega(m)=m_1+\cdots+m_n
-  \end{equation*}
-  for any $m=p_1^{m_1}\cdots p_n^{m_n}$, where the prime factors $p_1,\ldots,p_n$ are assumed to be distinct. Thus, $\Omega$ returns the number of prime factors, counted with multiplicity. Show that
-  \[
-    \Omega(m)\leq
-    \frac{\log m}{\log \left(\frac{1}{n}\sum_{i=1}^n p_i\right)}.
-  \]
-  Hint: Use Jensen's inequality.
+  % \exercise Let $\Omega$ be the arithmetic function given by
+  % \begin{equation*}
+  %   \Omega(m)=m_1+\cdots+m_n
+  % \end{equation*}
+  % for any $m=p_1^{m_1}\cdots p_n^{m_n}$, where the prime factors $p_1,\ldots,p_n$ are assumed to be distinct. Thus, $\Omega$ returns the number of prime factors, counted with multiplicity. Show that
+  % \[
+  %   \Omega(m)\geq
+  %   \frac{\log m}{\log \left(\frac{1}{\Omega(m)}\sum_{i=1}^n m_ip_i\right)}.
+  % \]
+  % Hint: Use Jensen's inequality.
 \end{challenge}
 
 %%% Local Variables:

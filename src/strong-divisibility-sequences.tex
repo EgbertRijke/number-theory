@@ -17,7 +17,7 @@ The French mathematician \'Edouard Lucas observed that the familiar Fibonacci se
   \end{equation*}
   and its \define{characteristic form} is the binary quadratic form
   \begin{equation*}
-    x^2-axy+y^2.
+    x^2-axy+by^2.
   \end{equation*}
   The roots $\alpha:=\frac{a+\sqrt{a^2-4b}}{2}$ and $\beta:=\frac{a-\sqrt{a^2-4b}}{2}$ of the characteristic polynomial are called the \define{characteristic roots}. By the Vieta relations, the characteristic roots satisfy the identites
   \begin{equation*}
@@ -677,7 +677,7 @@ The previous lemma can be iterated to obtain a general lemma called the \emph{Li
 \end{starter}
 
 \begin{routine}
-    \exercise Show that
+  \exercise For relatively prime integers $a>b\geq 1$, show that
   \begin{equation*}
     \gcd(a^m-b^m,a^n-b^n)=a^{\gcd(m,n)}-b^{\gcd(m,n)}.
   \end{equation*}
@@ -735,7 +735,7 @@ The previous lemma can be iterated to obtain a general lemma called the \emph{Li
   \begin{equation*}
     v_0 := 2, \qquad v_1 := a,\qquad\text{and}\qquad v_{n+2}=av_{n+1}-bv_n.
   \end{equation*}
-  Show that
+  Show that for every positive integer $m$,
   \begin{equation*}
     v_m = \sum_{j=0}^{\lfloor m/2 \rfloor} (-1)^j\frac{m}{m-j}\binom{m-j}{j} a^{m-2j}b^j.
   \end{equation*}
