@@ -786,6 +786,20 @@ Determining which numbers are congruent turns out to be an incredibly difficult 
     x^2-xy+y^2=n
   \end{equation*}
   has a solution in the rational numbers if and only if it has a solution in the integers. See \zcref{figure:aubrys-theorem-eisenstein-seven} for an illustration.
+  % \exercise Recall from \zcref{exercise:egyptian-triples} that a primitive Egyptian triple is a triple $(a,b,c)$ of positive integers such that $\gcd(a,b,c)=1$, satisfying the identity
+  % \begin{equation*}
+  %   \frac{1}{a}+\frac{1}{b} = \frac{1}{c}.
+  % \end{equation*}
+  % \begin{subexenum}
+  % \item Show that a primitive Egyptian triple is equivalently described as a triple $(a,b,c)$ of integers such that $\gcd(a,b,c)=1$ satisfying the identity
+  %   \begin{equation*}
+  %     a^2+b^2+c^2=(a+b-c)^2.
+  %   \end{equation*}
+  % \item Show that a primitive Egyptian triple is equivalently described as a rational point on the circle
+  %   \begin{equation*}
+  %     C=\{(x,y,z)\in\mathbb{R}^3 \mid x+y+z=1\text{ and }x^2+y^2+z^2=1\}.
+  %   \end{equation*}
+  % \end{subexenum}
 \end{routine}
 
 \begin{challenge}
@@ -798,17 +812,22 @@ Determining which numbers are congruent turns out to be an incredibly difficult 
   \begin{equation*}
     \frac{x^2+y^2+1}{xy}=3.
   \end{equation*}
-  \exercise Let $x$, $y$, and $z$ be positive integers such that $xy+yz+zx$ divides $x^2+y^2+z^2$. Prove that
-  \begin{equation*}
-    \frac{x^2+y^2+z^2}{xy+yz+zx}
-  \end{equation*}
-  is a perfect square.
   \exercise Show that the only triangular number which is also a fourth power is $1$.
-  \exercise Show that the equation
+  \exercise Show that in any integer solution to the equation
   \begin{equation*}
     x^4-x^2y^2+y^4=z^2
   \end{equation*}
-  has no solutions in the positive integers.
+  we have $x=y$.
+  \exeercise (1988 International Mathematics Olympiad, Problem 6). Let $x$ and $y$ be positive integers. Show that if
+  \begin{equation*}
+    \frac{x^2+y^2}{xy+1}
+  \end{equation*}
+  is an integer, then it is a perfect square.
+  \exercise Let $x$, $y$, and $z$ be positive integers. Show that if
+  \begin{equation*}
+    \frac{x^2+y^2+z^2-2xy-2yz-2zx}{xyz+1}
+  \end{equation*}
+  is an integer, then it is a perfect square. Furthermore, show that every positive square integer occurs as such a quotient.
 \end{challenge}
 
 %%% Local Variables:

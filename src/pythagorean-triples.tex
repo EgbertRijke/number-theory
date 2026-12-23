@@ -1386,17 +1386,22 @@ The previous theorem raises an interesting point. Since the primitive Pythagorea
   \end{subexenum}
   \exercise Find three distinct triangular numbers in an arithmetic progression.
   \exercise Find three distinct tetrahedral numbers, that is, numbers of the form $\binom{n+2}{3}$, in an arithmetic progression.  
-  \exercise Define an \define{Egyptian triple} to be a triple $(a,b,c)$ of integers such that
+  \exercise \label{exercise:egyptian-triples}Define an \define{Egyptian triple} to be a triple $(a,b,c)$ of positive integers such that
   \begin{equation*}
     \frac{1}{a}+\frac{1}{b}=\frac{1}{c}.
   \end{equation*}
-  Such an Egyptian triple is called \define{primitive} if $\gcd(a,b)=1$.
+  Such an Egyptian triple is called \define{primitive} if $\gcd(a,b,c)=1$.
   \begin{enumerate}
-  \item Show that if $(a,b,c)$ is a primitive Egyptian triple, then $\gcd(a,c)=\gcd(b,c)=1$.
+  \item Show that if $(a,b,c)$ is a primitive Egyptian triple, then $\gcd(a,c)\gcd(b,c)=c$.
   \item Show that for any primitive Egyptian triple $(a,b,c)$ with $a\leq b$, we can uniquely determine two relatively prime positive integers $s\leq t$ such that
     \begin{equation*}
       a=s(s+t),\qquad b=t(s+t),\qquad c=st.
     \end{equation*}
+  \item Conversely, show that for any two relatively prime positive integers $s\leq t$, the triple
+    \begin{equation*}
+      (s(s+t),t(s+t),st)
+    \end{equation*}
+    is a primitive Egyptian triple.
   \end{enumerate}
 \end{routine}
 
@@ -1464,17 +1469,32 @@ The previous theorem raises an interesting point. Since the primitive Pythagorea
     x+y+z+x^2,\qquad x+y+z+x^2+y^2,\qquad\text{and}\qquad x+y+z+x^2+y^2+z^2
   \end{equation*}
   are all squares.
-  \exercise Consider a quadruple $(a,b,c,d)$ such that $\gcd(a,b,c,d)=1$ and
+  \exercise (Primitive cuboids). A \define{primitive cuboid} is a quadruple $(a,b,c,d)$ of positive integers such that $\gcd(a,b,c,d)=1$ and
   \begin{equation*}
     a^2+b^2+c^2=d^2.
   \end{equation*}
-  Prove that there is a unique quadruple $(s,t,u,v)$ such that $\gcd(s,t,u,v)=1$, the numbers $s^2+t^2$ and $u^2+v^2$ have opposite parity, and
+  In this exercise we will establish the parametrization found in \cite{steiger1956,spira1962}.
+  \begin{subexenum}
+  \item Show that for any primitive cuboid $(a,b,c,d)$, exactly one of the numbers $a$, $b$, and $c$ is odd.
+  \item \label{exercise:quadruple-part-2}Suppose that $(a,b,c,d)$ is a primitive cuboid in which $c$ is odd. Show that there is a unique quadruple $(s,t,u,v)$ of integers such that $s>0$, $t\geq 0$, satisfying the following identities:
   \begin{align*}
     a & = 2(su-tv), \\
     b & = 2(sv+tu), \\
     c & = s^2+t^2-u^2-v^2, \\
     d & = s^2+t^2+u^2+v^2.
   \end{align*}
+  \item Show that the numbers $s^2+t^2$ and $u^2+v^2$ have opposite parity and that
+    \begin{equation*}
+      \gcd(s^2+t^2,u^2+v^2,su-tv)=1.
+    \end{equation*}
+    Conclude that $\gcd(s,t,u,v)=1$.
+  \item Conversely, show that for any quadruple $(s,t,u,v)$ of integers such that $s^2+t^2$ and $u^2+v^2$ are of opposite parity and
+    \begin{equation*}
+      \gcd(s^2+t^2,u^2+v^2,su-tv)=1,      
+    \end{equation*}
+    the numbers $a$, $b$, $c$, and $d$ as defined in \zcref{exercise:quadruple-part-2} satisfy $a^2+b^2+c^2=d^2$ and $\gcd(a,b,c,d)=1$.
+    \item Show that there is a bijective correspondence between primitive cuboids $(a,b,c,d)$ satisfying $a+b=c+d$ and Egyptian triples, as defined in \zcref{exercise:egyptian-triples}.
+  \end{subexenum}
 \end{challenge}
 
 %%% Local Variables:

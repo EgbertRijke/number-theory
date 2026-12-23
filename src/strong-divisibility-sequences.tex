@@ -309,6 +309,48 @@ We give a second proof of the addition law, making use of the fundamental identi
   \end{enumerate}
 \end{example}
 
+\begin{figure}[p]
+  \centering
+  \def\horizontalgap{2}
+  \def\verticalgap{2.5}
+  \pgfmathsetlengthmacro{\cellsize}{min(\linewidth/30,\textheight/45)}
+  
+  \begin{tikzpicture}[
+    x=\cellsize, y=\cellsize,
+    every node/.style={inner sep=0pt, font=\small}
+  ]
+    
+  \foreach \j [
+  remember=\nextu as \ucoord (initially 0),
+  remember=\nextv as \vcoord (initially 1)
+  ] in {0,...,11} {
+    \pgfmathtruncatemacro{\panelrow}{floor(\j/3)}
+    \pgfmathtruncatemacro{\panelcolumn}{mod(\j,3)}
+    \begin{scope}[shift={(
+        {\panelcolumn*(6+\horizontalgap)},
+        {-\panelrow*(6+\verticalgap)}
+        )}]
+      \foreach \k in {0,...,5} {
+        \pgfmathtruncatemacro{\x}{mod(\k*\ucoord,6)}
+        \pgfmathtruncatemacro{\y}{mod(\k*\vcoord,6)}
+        \fill[CornflowerBlue] (\x,\y) rectangle ++(1,1);
+      }
+      \draw[step=\cellsize, black!30] (0,0) grid (6,6);
+      \draw[black] (0,0) rectangle (6,6);
+      \node[anchor=south] at (3,6.35) {$n=\j$};
+    \end{scope}
+    
+    \pgfmathtruncatemacro{\nextu}{\vcoord}
+    \pgfmathtruncatemacro{\nextv}{mod(\ucoord+\vcoord,6)}
+  }
+\end{tikzpicture}
+
+\caption[Fibonacci grids modulo $6$]{%
+  The blue cells in the $(n+1)$\supst{} grid are precisely the cells of the form $(y,x+y)$, where $(x,y)$ is a blue cell in the $n$\supth{} grid. This operation is periodic with period $12$. The rank of apparition of the number $6$ in the Fibonacci sequence is therefore $12$.
+  }
+\label{figure:fibonacci-orbit-mod-6}
+\end{figure}
+
 \begin{definition}
   Consider an integer sequence $(a_n)$ and a positive integer $m$. The \define{rank of apparition} $\rho_a(m)$ of $m$ is the least positive integer $n$ such that $m\mid a_n$.
 \end{definition}
@@ -592,7 +634,42 @@ The previous lemma can be iterated to obtain a general lemma called the \emph{Li
 
 \exercises
 
+\begin{figure}[t]
+  \centering
+  \def\horizontalgap{2}
+  \def\verticalgap{2.5}
+  \pgfmathsetlengthmacro{\cellsize}{min(\linewidth/30,\textheight/45)}
+  
+  \begin{tikzpicture}[
+    x=\cellsize, y=\cellsize,
+    every node/.style={inner sep=0pt, font=\small}
+    ]
+    
+    \foreach \j in {0,...,5} {
+      \pgfmathtruncatemacro{\panelrow}{floor(\j/3)}
+      \pgfmathtruncatemacro{\panelcolumn}{mod(\j,3)}
+      \begin{scope}[shift={(
+          {\panelcolumn*(8+\horizontalgap)},
+          {-\panelrow*(8+\verticalgap)}
+          )}]
+        \ifnum\j=0\relax
+          \fill[CornflowerBlue] (0,0) rectangle (1,8);
+        \fi
+        \draw[step=\cellsize, black!30] (0,0) grid (8,8);
+        \draw[black] (0,0) rectangle (8,8);
+        \node[anchor=south] at (4,8.35) {$n=\j$};
+      \end{scope}
+    }
+  \end{tikzpicture}
+  
+  \caption[Fibonacci grids modulo $8$]{%
+    Shade some cells in each grid blue, so that the blue cells in the $(n+1)$\supst{} grid are precisely the cells of the form $(y,x+y)$, where $(x,y)$ is a blue cell in the $n$\supth{} grid. This operation is periodic with period $6$. The rank of apparition of the number $8$ in the Fibonacci sequence is therefore $6$.
+  }
+  \label{figure:fibonacci-orbit-mod-8}
+\end{figure}
+
 \begin{starter}
+  \exercise In each of the six grids in \zcref{figure:fibonacci-orbit-mod-8}, shade some cells blue so that the blue cells in the $(n+1)$\supst{} grid are precisely the cells of the form $(y,x+y)$, where $(x,y)$ is a blue cell in the $n$\supth{} grid.
   \exercise Show that consecutive terms of a Lucas sequence $(u_n)$ with characteristic form $x^2-axy+by^2$ satisfy
   \begin{equation*}
     u_{n+1}^2-au_{n+1}u_n+bu_n^2=b^n.

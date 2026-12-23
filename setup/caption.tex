@@ -25,7 +25,6 @@
 
 \tl_new:N   \l__book_subfigure_part_struct_tl
 \tl_new:N   \l__book_subfigure_target_tl
-\tl_new:N   \l__book_subfigure_outer_struct_tl
 \tl_new:N   \l__book_subfigure_parent_ref_tl
 \int_new:N  \l__book_subfigure_parent_counter_int
 \bool_new:N \l__book_subfigure_caption_seen_bool
@@ -82,23 +81,28 @@
 \NewDocumentCommand \__book_subfigure_label { o m }
   { \__book_subfigure_label:nn {#1}{#2} }
 
+\cs_new_protected:Npn \__book_subfigure_init:
+  {
+    \int_set:Nn \l__book_subfigure_parent_counter_int
+      { \c@figure + 1 }
+    \setcounter{subfigure}{0}
+  }
+
+\AddToHook{env/figure/begin}
+  { \__book_subfigure_init: }
+
+\AddToHook{env/figure*/begin}
+  { \__book_subfigure_init: }
+
 \cs_new_protected:Npn \__book_subfigure_set_parent_reference:
   {
-    \tl_set:Ne \l__book_subfigure_outer_struct_tl
-      { \@current@float@struct }
-    \tl_if_eq:eeTF
-      { \@currentHref }
-      { figure.struct.\l__book_subfigure_outer_struct_tl }
-      {
-        \tl_set:Ne \l__book_subfigure_parent_ref_tl { \thefigure }
-      }
-      {
-        \int_set:Nn \l__book_subfigure_parent_counter_int { \c@figure }
-        \int_incr:N \c@figure
-        \tl_set:Ne \l__book_subfigure_parent_ref_tl { \thefigure }
-        \int_set:Nn \c@figure { \l__book_subfigure_parent_counter_int }
-      }
-    \cs_set:Npx \p@subfigure { \l__book_subfigure_parent_ref_tl }
+    \int_set_eq:NN
+      \c@figure
+      \l__book_subfigure_parent_counter_int
+    \tl_set:Ne \l__book_subfigure_parent_ref_tl
+      { \thefigure }
+    \cs_set:Npx \p@subfigure
+      { \l__book_subfigure_parent_ref_tl }
   }
 
 \cs_new_protected:Npn \__book_subfigure_step:

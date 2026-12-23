@@ -685,13 +685,13 @@ The previous theorem shows that if $\tfrac{a}{b}$ and $\tfrac{c}{d}$ are adjacen
   \end{equation*}
   \exercise Prove that
   \begin{equation*}
-    \prod_{k=1}^n\left(1-\frac{1}{k^2}\right)=\frac{n+1}{2n}.
+    \prod_{k=2}^n\left(1-\frac{1}{k^2}\right)=\frac{n+1}{2n}.
   \end{equation*}
   \exercise Consider a positive integer $n=3k+2$. Show that there are positive integers $a$, $b$, and $c$ such that
   \begin{equation*}
     \frac{4}{n}=\frac{1}{a}+\frac{1}{b}+\frac{1}{c}.
   \end{equation*}
-  This is a special case of the famous Erd\H{o}s--Straus conjecture, which asserts that this equation has a solution in the positive integers for all $n>0$.
+  This is a special case of the famous Erd\H{o}s--Straus conjecture, which asserts that this equation has a solution in the positive integers for all $n>2$.
   \exercise Consider four integers $a$, $b$, $c$, and $d$. Prove that the following are equivalent:
   \begin{enumerate}
   \item The integers $cx+a$ and $dx+b$ are relatively prime for every $x$.
@@ -702,19 +702,19 @@ The previous theorem shows that if $\tfrac{a}{b}$ and $\tfrac{c}{d}$ are adjacen
     \frac{cx+a}{dx+b}
   \end{equation*}
   is reduced for any integer $x$.
-  \exercise Consider the binary operation $D$ on the reduced integer fractions, defined by
-  \begin{equation*}
-    D\Big(\frac{a}{b},\frac{c}{d}\Big) := \abs{bc-ad}.
-  \end{equation*}
-  Show that $D$ satisfies the axioms of a \define{metric}:
-  \begin{enumerate}
-  \item $D$ is \define{positive definite}: $D(\frac{a}{b},\frac{c}{d})=0$ if and only if $\frac{a}{b}=\frac{c}{d}$.
-  \item $D$ is \define{symmetric}: $D(\frac{a}{b},\frac{c}{d})=D(\frac{c}{d},\frac{a}{b})$.
-  \item $D$ satisfies the \define{triangle inequality}:
-    \begin{equation*}
-      D\Big(\frac{a}{b},\frac{e}{f}\Big)\leq D\Big(\frac{a}{b},\frac{c}{d}\Big)+D\Big(\frac{c}{d},\frac{e}{f}\Big).
-    \end{equation*}
-  \end{enumerate}
+  % \exercise Consider the binary operation $D$ on the reduced integer fractions, defined by
+  % \begin{equation*}
+  %   D\Big(\frac{a}{b},\frac{c}{d}\Big) := \frac{\abs{bc-ad}}{bd}.
+  % \end{equation*}
+  % Show that $D$ satisfies the axioms of a \define{metric}:
+  % \begin{enumerate}
+  % \item $D$ is \define{positive definite}: $D(\frac{a}{b},\frac{c}{d})=0$ if and only if $\frac{a}{b}=\frac{c}{d}$.
+  % \item $D$ is \define{symmetric}: $D(\frac{a}{b},\frac{c}{d})=D(\frac{c}{d},\frac{a}{b})$.
+  % \item $D$ satisfies the \define{triangle inequality}:
+  %   \begin{equation*}
+  %     D\Big(\frac{a}{b},\frac{e}{f}\Big)\leq D\Big(\frac{a}{b},\frac{c}{d}\Big)+D\Big(\frac{c}{d},\frac{e}{f}\Big).
+  %   \end{equation*}
+  % \end{enumerate}
   \exercise \label{exercise:equal-denominators-rational-point-on-form}
   \begin{subexenum}
   \item Consider two square-free integers $a$ and $c$, both dividing an integer $b$. Show that if $x=\frac{u}{s}$ and $y=\frac{v}{t}$ are rational numbers in lowest terms with $s,t>0$ such that
