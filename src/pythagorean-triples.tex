@@ -1493,7 +1493,6 @@ The previous theorem raises an interesting point. Since the primitive Pythagorea
       \gcd(s^2+t^2,u^2+v^2,su-tv)=1,      
     \end{equation*}
     the numbers $a$, $b$, $c$, and $d$ as defined in \zcref{exercise:quadruple-part-2} satisfy $a^2+b^2+c^2=d^2$ and $\gcd(a,b,c,d)=1$.
-    \item Show that there is a bijective correspondence between primitive cuboids $(a,b,c,d)$ satisfying $a+b=c+d$ and Egyptian triples, as defined in \zcref{exercise:egyptian-triples}.
   \end{subexenum}
   \exercise Recall from \zcref{exercise:egyptian-triples} that a primitive Egyptian triple is a triple $(a,b,c)$ of positive integers such that $\gcd(a,b,c)=1$, satisfying the identity
   \begin{equation*}
@@ -1505,30 +1504,35 @@ The previous theorem raises an interesting point. Since the primitive Pythagorea
     \begin{equation*}
       a^2+b^2+c^2=(a+b-c)^2.
     \end{equation*}
-  \item Show that the set of all integer triples $(a,b,c)$ with $c<a+b$ and $\gcd(a,b,c)=1$ and satisfying the equation $a^2+b^2+c^2=(a+b-c)^2$ is equivalently described as the set of rational points on the \define{Kasner circle} \cite{kasner1921}
+  \item Consider the \define{Kasner circle} \cite{kasner1921}
     \begin{equation*}
-      \mathcal{K} = \{(x,y,z)\in\mathbb{R}^3 \mid x+y+z=1\text{ and }x^2+y^2+z^2=1\}.
+      \mathcal{K} = \{(x_1,x_2,x_3)\in\mathbb{R}^3 \mid x_1+x_2+x_3=1\text{ and }x_1^2+x_2^2+x_3^2=1\}.
     \end{equation*}
-    Furthermore, show that under this correspondence, the primitive Egyptian triples correspond to the rational points on the distinguished arc
+    Show that the map
     \begin{equation*}
-      \mathcal{K}_3 = \{(x,y,z):\mathcal{K}\mid z<0\}.
+      (a,b,c)\mapsto \frac{1}{a+b-c}(a,b,-c)
     \end{equation*}
-  \item Define the \define{Taub points} $E_1=(1,0,0)$, $E_2=(0,1,0)$, and $E_3=(0,0,1)$ on the Kasner circle \cite{taub1951,wainwright1997}. Every line through $E_3$ in the plane $x+y+z=1$ intersects the line $E_1E_2$ at a unique point of the form $(r,1-r,0)$. Use these lines to parametrize the Kasner circle by the points
+    defines a bijection from the set of all integer triples $(a,b,c)$ with $c<a+b$ and $\gcd(a,b,c)=1$ satisfying the equality
+    \begin{equation*}
+      a^2+b^2+c^2=(a+b-c)^2
+    \end{equation*}
+    to the rational points on the Kasner circle. Furthermore, show that under this correspondence the primitive Egyptian triples correspond to the rational points on the \define{distinguished arc} $\mathcal{K}_3$, where
+    \begin{equation*}
+      \mathcal{K}_i = \{(x_1,x_2,x_3):\mathcal{K}\mid x_i<0\}.
+    \end{equation*}
+  \item Define the \define{Taub points} $E_1=(1,0,0)$, $E_2=(0,1,0)$, and $E_3=(0,0,1)$ on the Kasner circle \cite{taub1951,wainwright1997}. With exception of the line tangent to the Kasner circle at $E_3$, every line through $E_3$ in the plane $x_1+x_2+x_3=1$ intersects the line $E_1E_2$ at a unique point of the form $(r,1-r,0)$. Use these lines to parametrize the Kasner circle by the points
     \begin{equation*}
       P(r)=\frac{1}{r^2-r+1}(r,1-r,r(r-1)).
     \end{equation*}
-    Conclude that the distinguished arc $\mathcal{K}_3$ is parametrized by the points $P(r)$ with $0<r<1$.
-  \item The Kasner circle is the incircle of the triangle $T_1T_2T_3$, where $T_1=(-1,1,1)$, $T_2=(1,-1,1)$, and $T_3=(1,1,-1)$. For each $i=1,2,3$, write $J_i(P(r))$ for the point obtained by Vieta jumping from $P(r)$ along the line through $T_i$. Show that
+    Conclude that $P$ restricts to a bijection from the rational numbers $0<r<1$ to the rational points on the distinguished arc $\mathcal{K}_3$.
+  \item The Kasner circle is the incircle of the triangle $T_1T_2T_3$, where $T_1=(-1,1,1)$, $T_2=(1,-1,1)$, and $T_3=(1,1,-1)$. For each $i=1,2,3$, write $J_i(x_1,x_2,x_3)$ for the point obtained by Vieta jumping from $P(r)=(x_1,x_2,x_3)$ along the line through $T_i$. Show that
     \begin{align*}
-      J_1(P(r)) & =P(-r), \\
-      J_2(P(r)) & =P(2-r), \\
-      J_3(P(r)) & =
-      \begin{cases}
-        {\textstyle P\left(\frac{r}{2r-1}\right)} & \text{if $r\neq\frac{1}{2}$,} \\
-        E_3 & \text{otherwise.}
-      \end{cases}
+      J_1(x_1,x_2,x_3) & = \frac{1}{1+2x_1}(-x_1,x_2+2x_1,x_3+2x_1), \\
+      J_2(x_1,x_2,x_3) & = \frac{1}{1+2x_2}(x_1+2x_2,-x_2,x_3+2x_2), \\
+      J_3(x_1,x_2,x_3) & = \frac{1}{1+2x_3}(x_1+2x_3,x_2+2x_3,-x_3).
     \end{align*}
-  \item Show that every Egyptian fraction can be obtained in exactly one way by iteratively applying the matrices
+  \item Show that, starting from any rational point on the Kasner circle, by iteratively jumping away from the nearest point $T_i$ we eventually reach one of the Taub points.
+  \item Show that every primitive Egyptian fraction can be obtained in exactly one way by iteratively applying the matrices
     \begin{equation*}
       L = 
       \begin{pmatrix}
@@ -1544,8 +1548,8 @@ The previous theorem raises an interesting point. Since the primitive Pythagorea
         0 & 1 & 0
       \end{pmatrix}
     \end{equation*}
-    to the root Egyptian fraction $(2,2,1)$. Conclude that the Egyptian fractions are organized in a binary tree, as displayed in \zcref{figure:tree-of-egyptian-fractions}.
-    \begin{figure}[htbp]
+    to the root Egyptian fraction $(2,2,1)$. Conclude that the primitive Egyptian fractions are organized in a binary tree, as displayed in \zcref{figure:tree-of-egyptian-fractions}.
+    \begin{figure}[t]
       \centering
       \begin{tikzpicture}[
         every node/.style={align=center, inner sep=1.5pt},
