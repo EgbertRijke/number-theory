@@ -1,0 +1,221 @@
+    \begin{figure}[t]
+      \centering
+      \pgfmathsetmacro{\Azimuth}{22.5}
+      \pgfmathsetmacro{\Tilt}{18}
+      \pgfmathsetmacro{\Distance}{8}
+      
+      \pgfmathsetmacro{\LayerOpacityFactor}{0.50}
+      
+      \pgfmathsetmacro{\vx}{-\Distance / (cos(\Azimuth)*cos(\Tilt))}
+      \pgfmathsetmacro{\vy}{-\Distance / (sin(\Azimuth)*cos(\Tilt))}
+      \pgfmathsetmacro{\vz}{-\Distance / sin(\Tilt)}
+      
+      \begin{tikzpicture}[
+        scale=2,
+        3d view={90+\Azimuth}{\Tilt},
+        perspective={p={(\vx,0,0)}, q={(0,\vy,0)}, r={(0,0,\vz)}},
+        axis/.style={->, thick, Black!90},
+        equator/.style={YellowOrange, thick},
+        meridian/.style={thick,white},
+        annotation/.style={fill=white, fill opacity=.75, text opacity=1, inner sep=1pt,rounded corners=2pt},
+        point/.style={circle, draw=black, fill=white, inner sep=0pt, minimum size=4.5pt, thick}
+        ]
+        \coordinate (G) at (tpp cs:x=0,y=0,z=0);
+        
+        \coordinate (E1) at (tpp cs:x=1);
+        \coordinate (E2) at (tpp cs:y=1);
+        \coordinate (E3) at (tpp cs:z=1);
+        \coordinate (T1) at (tpp cs:x=-1,y=1,z=1);
+        \coordinate (T2) at (tpp cs:x=1,y=-1,z=1);
+        \coordinate (T3) at (tpp cs:x=1,y=1,z=-1);
+        
+        \pgfmathsetmacro{\SurfaceOpacity}{\LayerOpacityFactor*\LayerOpacityFactor}
+        
+        \coordinate (A) at (tpp cs:x=-1.75,y=-1.75);
+        \coordinate (B) at (tpp cs:x=1.75,y=-1.75);
+        \coordinate (C) at (tpp cs:x=1.75,y=1.75);
+        \coordinate (D) at (tpp cs:x=-1.75,y=1.75);
+        
+        \foreach \i/\u/\h in {1/1.25/1.17, 2/-1.25/1.17,
+          3/-1.25/-1.15, 4/1.25/-1.15} {
+          \coordinate (H\i) at
+          (tpp cs:x={(1-\h)/2-\u},y={(1-\h)/2+\u},z=\h);
+        }
+        \coordinate (L) at (tpp cs:x=1.75,y=-.75);
+        \coordinate (R) at (tpp cs:x=-.75,y=1.75);
+        
+        \pgfmathsetmacro{\angleLimit}{acos(1/(\Distance*cos(\Tilt)))}
+        \coordinate (West) at (tpp cs:x={cos(\Azimuth-\angleLimit)},
+        y={sin(\Azimuth-\angleLimit)});
+        \newcommand{\equatorArc}[2]{%
+          plot[domain=#1:#2, variable=\t, samples=49, smooth]
+          (tpp cs:x={cos(\t)},y={sin(\t)})}
+        \newcommand{\aboveEquator}{%
+          \equatorArc{\Azimuth-\angleLimit}{\Azimuth+\angleLimit}
+          -- ++(.2cm,0cm) |- (0cm,1.2cm)
+          -| ($(West)+(-.2cm,0cm)$) -- cycle}
+        
+        \newcommand{\sectionArc}[2]{%
+          plot[domain=#1:#2, variable=\t, samples=73, smooth]
+          (tpp cs:x={(1+2*cos(\t))/3},
+          y={(1-cos(\t))/3+sin(\t)/sqrt(3)},
+          z={(1-cos(\t))/3-sin(\t)/sqrt(3)})}
+        \newcommand{\sectionDisk}{%
+          \sectionArc{0}{360} -- cycle}
+        
+        \newcommand{\meridianLimits}[1]{%
+          \pgfmathsetmacro{\horizontal}{cos(\Tilt)*cos(#1-\Azimuth)}
+          \pgfmathsetmacro{\vertical}{sin(\Tilt)}
+          \pgfmathsetmacro{\midpoint}{atan2(\vertical,\horizontal)}
+          \pgfmathsetmacro{\halfspan}{
+            acos(min(1,1/(\Distance*sqrt((\horizontal)^2+(\vertical)^2))))}
+        }
+        
+        \newcommand{\drawRearMeridians}[2]{%
+          \foreach \longitude in {0,30,...,330} {
+            \meridianLimits{\longitude}
+            \pgfmathsetmacro{\lastLatitude}{min(#2,\midpoint-\halfspan)}
+            \ifdim\lastLatitude pt>#1pt
+              \draw[meridian]
+              plot[domain=#1:\lastLatitude, variable=\t, samples=37, smooth]
+              (tpp cs:x={cos(\t)*cos(\longitude)},
+              y={cos(\t)*sin(\longitude)},
+              z={sin(\t)});
+            \fi
+          }
+        }
+        
+        \pgfmathsetmacro{\radius}{1/sqrt(1-1/\Distance^2)}
+        \newcommand{\drawSphere}{%
+          \begin{scope}[opacity=\SurfaceOpacity, transparency group]
+            \shade[inner color=white, outer color=black!60]
+            (G) circle[radius=\radius cm];
+            \clip (G) circle[radius=\radius cm];
+            \shade[inner color=white, outer color=black!60, opacity=.58]
+            (-.39cm,.49cm) circle[radius=1.65cm];
+            \fill[CornflowerBlue!26, opacity=.36] (G) circle[radius=\radius cm];
+          \end{scope}
+          
+          \foreach \latitude in {-48,-24,24,48,70} {
+            \pgfmathsetmacro{\cutoff}{
+              (1/\Distance - sin(\Tilt)*sin(\latitude)) / (cos(\Tilt)*cos(\latitude))}
+            \pgfmathsetmacro{\latitudeLimit}{acos(max(-1,min(1,\cutoff)))}
+            \draw[meridian] plot[domain=-\latitudeLimit:\latitudeLimit, variable=\t,
+            samples=37, smooth]
+            (tpp cs:x={cos(\latitude)*cos(\Azimuth+\t)},
+            y={cos(\latitude)*sin(\Azimuth+\t)},
+            z={sin(\latitude)});
+          }
+          
+          \foreach \longitude in {0,30,...,150} {
+            \meridianLimits{\longitude}
+            \draw[meridian] plot[domain={\midpoint-\halfspan}:{\midpoint+\halfspan},
+            variable=\t, samples=49, smooth]
+            (tpp cs:x={cos(\t)*cos(\longitude)},
+            y={cos(\t)*sin(\longitude)},
+            z={sin(\t)});
+          }
+          
+          \draw[black!60] (G) circle[radius=\radius cm];
+          
+        }
+        
+        \drawRearMeridians{-90}{0}
+        \draw[black!40] (tpp cs:z=-1.09) -- (G);
+        
+        \begin{scope}[even odd rule]
+          \clip (G) circle[radius=1.1cm] \aboveEquator;
+          \clip (G) circle[radius=1.1cm] \sectionDisk;
+          \drawSphere
+        \end{scope}
+        
+        \fill[CornflowerBlue!47, fill opacity=\SurfaceOpacity]
+        (L) -- (H3) -- (H4) -- (R) -- cycle;
+        \draw[CornflowerBlue!49] (L) -- (H3) -- (H4) -- (R);
+        \begin{scope}[CornflowerBlue!35]
+          \foreach \u in {-1,-.5,0,.5,1} {
+            \draw (tpp cs:x={.5-\u},y={.5+\u})
+            -- (tpp cs:x={1.075-\u},y={1.075+\u},z=-1.15);
+          }
+          \foreach \h in {-1,-.5} {
+            \draw (tpp cs:x={(1-\h)/2+1.25},y={(1-\h)/2-1.25},z=\h)
+            -- (tpp cs:x={(1-\h)/2-1.25},y={(1-\h)/2+1.25},z=\h);
+          }
+        \end{scope}
+        \draw[thick,CornflowerBlue] (E1) -- (T3) -- (E2);
+        
+        \begin{scope}[even odd rule]
+          \clip (G) circle[radius=1.1cm] \aboveEquator;
+          \clip \sectionDisk;
+          \drawSphere
+        \end{scope}
+        \draw[CornflowerBlue, ultra thick] \sectionArc{0}{120};
+        
+        \filldraw[fill=YellowOrange, fill opacity=\SurfaceOpacity, draw=YellowOrange!62]
+        (A) -- (B) -- (C) -- (D) -- cycle;
+        \foreach \u in {-1.5,-1,-.5,.5,1,1.5} {
+          \draw[YellowOrange!50] (tpp cs:x=\u,y=-1.75) -- (tpp cs:x=\u,y=1.75);
+          \draw[YellowOrange!50] (tpp cs:x=-1.75,y=\u) -- (tpp cs:x=1.75,y=\u);
+        }
+        
+        \drawRearMeridians{0}{90}
+        \draw[equator]
+        \equatorArc{\Azimuth+\angleLimit}{360+\Azimuth-\angleLimit};
+        \draw[black!40] (tpp cs:x=-1.75) -- (G) -- (tpp cs:y=-1.75);
+        
+        \coordinate (Xedge) at (tpp cs:x=1.75);
+        \coordinate (Yedge) at (tpp cs:y=1.75);
+        \coordinate (Ytip)  at (tpp cs:y=2.03);
+        \path let \p1 = ($(Ytip)-(Yedge)$), \n1 = {veclen(\x1,\y1)}
+        in coordinate (Xtip) at ($(Xedge)!-\n1!(G)$);
+        
+        \draw[axis] (G) -- (Xtip) node[left] {$x$};
+        \draw[axis] (G) -- (Ytip) node[right] {$y$};
+        \draw[axis, -] (G) -- (E3);
+        
+        \begin{scope}[even odd rule]
+          \clip \aboveEquator;
+          \clip (G) circle[radius=1.1cm] \sectionDisk;
+          \drawSphere
+        \end{scope}
+        
+        \draw[equator] \equatorArc{\Azimuth-\angleLimit}{0};
+        \draw[equator] \equatorArc{90}{\Azimuth+\angleLimit};
+        
+        \fill[CornflowerBlue!47, fill opacity=\SurfaceOpacity]
+        (L) -- (H2) -- (H1) -- (R) -- cycle;
+        \draw[CornflowerBlue!49] (L) -- (H2) -- (H1) -- (R);
+        \begin{scope}[CornflowerBlue!35]
+          \foreach \u in {-1,-.5,0,.5,1} {
+            \draw (tpp cs:x={.5-\u},y={.5+\u})
+            -- (tpp cs:x={-.085-\u},y={-.085+\u},z=1.17);
+          }
+          \foreach \h in {.5,1} {
+            \draw (tpp cs:x={(1-\h)/2+1.25},y={(1-\h)/2-1.25},z=\h)
+            -- (tpp cs:x={(1-\h)/2-1.25},y={(1-\h)/2+1.25},z=\h);
+          }
+        \end{scope}
+        \draw[thick,CornflowerBlue] (E1) -- (T2) -- (T1) -- (E2);
+        \draw[YellowOrange!50!CornflowerBlue, very thick] (L) -- (R);
+        
+        \begin{scope}
+          \clip \aboveEquator;
+          \clip \sectionDisk;
+          \drawSphere
+        \end{scope}
+        \draw[equator] \equatorArc{0}{90};
+        \draw[CornflowerBlue, ultra thick] \sectionArc{120}{360};
+        \draw[axis] (E3) -- (tpp cs:z=1.52) node[above] {$z$};
+        
+        \foreach \i/\position in {1/below,2/below right,3/above left} {
+          \node[point, draw=CornflowerBlue,fill=CornflowerBlue, minimum size=5.4pt] at (E\i) {};
+          \node[annotation, \position=5pt] at (E\i) {$E_{\i}$};
+        }
+        \foreach \i/\position in {1/above right,2/above left,3/below right} {
+          \node[point, fill=CornflowerBlue,draw=CornflowerBlue] at (T\i) {};
+          \node[annotation, \position=5pt] at (T\i) {$T_{\i}$};
+        }
+      \end{tikzpicture}
+      \caption[The Kasner circle]{The Kasner circle consists of the points at the intersection of the unit $2$-sphere and the plane $x+y+z=1$. This plane is displayed in blue, and the $xy$-plane is displayed in orange. The Kasner circle contains the three points $E_1=(1,0,0)$, $E_2=(0,1,0)$, and $E_3=(0,0,1)$, and it is the incircle of the triangle $T_1T_2T_3$ given by the three points $T_1=(-1,1,1)$, $T_2=(1,-1,1)$, and $T_3=(1,1,-1)$.}
+      \label{figure:kasner-circle}
+    \end{figure}
