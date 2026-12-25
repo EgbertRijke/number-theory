@@ -1,0 +1,97 @@
+\begin{figure}[p]
+  \centering
+  \newif\ifKasnerArrows
+  \KasnerArrowsfalse
+
+  \begin{tikzpicture}[
+    scale=4.5,
+    alt/.try={
+      The Kasner circle inscribed in the equilateral triangle T1 T2 T3
+      on a triangular grid.
+      The points of contact are the Taub points E1, E2 and E3.
+      Three starting points A, B and C are marked on the lower,
+      upper left and upper right arcs.
+      The three Taub points are solid.
+    }
+    ]
+    \coordinate (T1) at (30:1.1);
+    \coordinate (T2) at (150:1.1);
+    \coordinate (T3) at (270:1.1);
+    \coordinate (E1) at (210:.55);
+    \coordinate (E2) at (330:.55);
+    \coordinate (E3) at (90:.55);
+
+    \begin{scope}[gray,ultra thin]
+      \clip (-1.2,-1.475) rectangle (1.2,.925);
+      \foreach \angle in {0,120,240} {
+        \foreach \i in {-4,...,8} {
+          \draw[rotate=\angle] (-2,{.55-1.65*\i/6}) -- ++(4,0);
+        }
+      }
+    \end{scope}
+    \draw[thick] (T1) -- (T2) -- (T3) -- cycle;
+    \draw[very thick,CornflowerBlue] (0,0) circle (.55);
+
+    \coordinate (A) at (barycentric cs:E1=198,E2=126,E3=-77);
+    \coordinate (B) at (barycentric cs:E1=60,E2=-35,E3=84);
+    \coordinate (C) at (barycentric cs:E1=-40,E2=65,E3=104);
+
+    \ifKasnerArrows
+      \coordinate (A1) at (barycentric cs:E1=44,E2=-28,E3=77);
+      \coordinate (A2) at (barycentric cs:E1=-12,E2=28,E3=21);
+      \coordinate (A3) at (barycentric cs:E1=12,E2=4,E3=-3);
+      \coordinate (A4) at (barycentric cs:E1=6,E2=-2,E3=3);
+      \coordinate (A5) at (barycentric cs:E1=2,E2=2,E3=-1);
+
+      \coordinate (B1) at (barycentric cs:E1=-10,E2=35,E3=14);
+      \coordinate (B2) at (barycentric cs:E1=10,E2=15,E3=-6);
+      \coordinate (B3) at (barycentric cs:E1=-2,E2=3,E3=6);
+      \coordinate (B4) at (barycentric cs:E1=2,E2=-1,E3=2);
+
+      \coordinate (C1) at (barycentric cs:E1=40,E2=-15,E3=24);
+
+      \foreach \corner/\start/\target/\gap in {
+        T3/A/A1/1, T2/A1/A2/1.2, T1/A2/A3/1.2, T3/A3/A4/2.25, T2/A4/A5/1.2, T3/A5/E3/1.2,
+        T2/B/B1/1.2, T1/B1/B2/1.8, T3/B2/B3/3.25, T1/B3/B4/1.2, T2/B4/E2/1.2,
+        T1/C/C1/1.2, T2/C1/B2/1.4%
+      } {
+        \draw[CornflowerBlue,ultra thick,dashed] (\corner) -- (\start);
+        \draw[CornflowerBlue,ultra thick,->,shorten >=\gap ex] (\start) -- (\target);
+      }
+      \foreach \p in {A1,A2,A3,A4,A5,B1,B2,B3,B4,C1}
+        \draw[fill=white,very thick] (\p) circle (.5pt);
+    \fi
+
+    \foreach \p in {T1,T2,T3,A,B,C} {
+      \draw[fill=white,very thick] (\p) circle (.5pt);
+      \fill[black] (\p) circle (.14pt);
+    }
+    \foreach \p in {E1,E2,E3}
+      \draw[draw=CornflowerBlue,fill=CornflowerBlue,very thick] (\p) circle (.5pt);
+
+    \begin{scope}[nodes={fill=white,inner sep=1pt,outer sep=.25em}]
+      \node[above right] at (T1) {$T_1$};
+      \node[above left] at (T2) {$T_2$};
+      \node[below=2pt] at (T3) {$T_3$};
+      \node[below left] at (E1) {$E_1$};
+      \node[below right] at (E2) {$E_2$};
+      \node[above=2pt] at (E3) {$E_3$};
+    \end{scope}
+
+    \node[below left=2pt] at (A) {$A$};
+    \node[left=7pt,yshift=-2.75pt,fill=white,inner sep=.35pt] at (B) {$B$};
+    \node[right=5pt,yshift=-4pt] at (C) {$C$};
+  \end{tikzpicture}
+  \caption[Kasner trajectories]{Draw the three Kasner trajectories starting from the points
+    \ifinner
+      \hspace{\linewidth}
+    \else
+      \begin{align*}
+        A & = \frac{1}{247}(198,126,-77), \\
+        B & = \frac{1}{109}(60,-35,84), \\
+        C & = \frac{1}{129}(-40,65,104)
+      \end{align*}
+    \fi
+    by iteratively jumping from the nearest point $T_i$ until one of the Taub points is reached.}
+  \label{figure:kasner-jumps}
+\end{figure}

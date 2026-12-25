@@ -1531,6 +1531,13 @@ The previous theorem raises an interesting point. Since the primitive Pythagorea
       J_2(x_1,x_2,x_3) & = \frac{1}{1+2x_2}(x_1+2x_2,-x_2,x_3+2x_2), \\
       J_3(x_1,x_2,x_3) & = \frac{1}{1+2x_3}(x_1+2x_3,x_2+2x_3,-x_3).
     \end{align*}
+  \item In \zcref{figure:kasner-jumps}, start from the points
+    \begin{align*}
+      A & = \frac{1}{247}(198,126,-77), \\
+      B & = \frac{1}{109}(60,-35,84), \\
+      C & = \frac{1}{129}(-40,65,104)
+    \end{align*}
+    by iteratively jumping from the nearest point $T_i$ until one of the Taub points is reached. For each of the points $A$, $B$, and $C$, calculate their full \define{Kasner trajectories}.
   \item Show that, starting from any rational point on the Kasner circle, by iteratively jumping away from the nearest point $T_i$ we eventually reach one of the Taub points.
   \item Show that every primitive Egyptian fraction can be obtained in exactly one way by iteratively applying the matrices
     \begin{equation*}
@@ -1591,6 +1598,7 @@ The previous theorem raises an interesting point. Since the primitive Pythagorea
       \caption[The binary tree of Egyptian fractions]{The binary tree of Egyptian fractions.}
       \label{figure:tree-of-egyptian-fractions}
     \end{figure}
+    \input{src/kasner-jumps}
   \end{subexenum}
 \end{challenge}
 
